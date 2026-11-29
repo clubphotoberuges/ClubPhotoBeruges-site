@@ -263,4 +263,19 @@
 <article class="app"><div class="app-visual orange-visual"><span class="lens"></span></div><div><small class="orange">SUR ORDINATEUR · v0.86</small><h3>Logiciel de retouche du Club Photo</h3><p class="muted">Un outil pédagogique volontairement simplifié pour apprendre les gestes essentiels de la retouche photo et comprendre leurs effets. Il ouvre et modifie des fichiers JPEG ou HEIF ; il ne développe pas les fichiers RAW.</p><div class="app-links"><a href="apps/retouche/retouche-v086.html" target="_blank" rel="noopener">Utiliser en ligne</a><a href="telechargements/logiciel-retouche-beruges-v086.zip" download>Télécharger le logiciel</a></div></div></article></div></section>
 
 <section class="wrap join"><div><p class="eyebrow"><i></i> NOUS REJOINDRE</p><h2>Votre regard<br><em>a sa place ici.</em></h2><p>Envie de découvrir le club ou de participer à une rencontre ? Écrivez-nous à <a href="mailto:clubphotoberuges@gmail.com">clubphotoberuges@gmail.com</a> pour connaître les modalités d’adhésion.</p><a class="button pale" href="#club">Voir la présentation du club</a><span class="join-mark">FEPS<br>PHOTO</span></div></section>
-</main><footer class="wrap footer"><div class="footer-brand"><img src="assets/images/logo-feps-photo-transparent.png" alt="FEPS de Béruges Photo"><span><b>CLUB PHOTO<br>DE BÉRUGES</b><small>Partager notre passion de la photographie</small></span></div><div class="footer-links"><a href="#club">Le club</a><a href="#expositions">Expositions</a><a href="#comprendre">Comprendre la photo</a><a href="#applications">Applications</a></div><div class="footer-foot"><span>Club Photo de Béruges · FEPS</span><span>© <span id="year"></span> Club Photo de Béruges</span></div></footer></body></html>
+</main><footer class="wrap footer"><div class="footer-brand"><img src="assets/images/logo-feps-photo-transparent.png" alt="FEPS de Béruges Photo"><span><b>CLUB PHOTO<br>DE BÉRUGES</b><small>Partager notre passion de la photographie</small></span></div><div class="footer-links"><a href="#club">Le club</a><a href="#expositions">Expositions</a><a href="#comprendre">Comprendre la photo</a><a href="#applications">Applications</a></div><div class="footer-foot"><span>Club Photo de Béruges · FEPS</span><span>© <span id="year"></span> Club Photo de Béruges</span></div></footer><script id="feps-live-update">
+(function () {
+  if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./service-worker.js", {
+      scope: "./",
+      updateViaCache: "none"
+    }).then(function (registration) {
+      return registration.update();
+    }).catch(function (error) {
+      console.warn("La vérification de mise à jour du site a échoué.", error);
+    });
+  });
+})();
+</script>
+</body></html>
