@@ -263,18 +263,76 @@
 <article class="app"><div class="app-visual orange-visual"><span class="lens"></span></div><div><small class="orange">SUR ORDINATEUR · v0.86</small><h3>Logiciel de retouche du Club Photo</h3><p class="muted">Un outil pédagogique volontairement simplifié pour apprendre les gestes essentiels de la retouche photo et comprendre leurs effets. Il ouvre et modifie des fichiers JPEG ou HEIF ; il ne développe pas les fichiers RAW.</p><div class="app-links"><a href="apps/retouche/retouche-v086.html" target="_blank" rel="noopener">Utiliser en ligne</a><a href="telechargements/logiciel-retouche-beruges-v086.zip" download>Télécharger le logiciel</a></div></div></article></div></section>
 
 <section class="wrap join"><div><p class="eyebrow"><i></i> NOUS REJOINDRE</p><h2>Votre regard<br><em>a sa place ici.</em></h2><p>Envie de découvrir le club ou de participer à une rencontre ? Écrivez-nous à <a href="mailto:clubphotoberuges@gmail.com">clubphotoberuges@gmail.com</a> pour connaître les modalités d’adhésion.</p><a class="button pale" href="#club">Voir la présentation du club</a><span class="join-mark">FEPS<br>PHOTO</span></div></section>
-</main><footer class="wrap footer"><div class="footer-brand"><img src="assets/images/logo-feps-photo-transparent.png" alt="FEPS de Béruges Photo"><span><b>CLUB PHOTO<br>DE BÉRUGES</b><small>Partager notre passion de la photographie</small></span></div><div class="footer-links"><a href="#club">Le club</a><a href="#expositions">Expositions</a><a href="#comprendre">Comprendre la photo</a><a href="#applications">Applications</a></div><div class="footer-foot"><span>Club Photo de Béruges · FEPS</span><span>© <span id="year"></span> Club Photo de Béruges</span></div></footer><script id="feps-live-update">
+</main><footer class="wrap footer"><div class="footer-brand"><img src="assets/images/logo-feps-photo-transparent.png" alt="FEPS de Béruges Photo"><span><b>CLUB PHOTO<br>DE BÉRUGES</b><small>Partager notre passion de la photographie</small></span></div><div class="footer-links"><a href="#club">Le club</a><a href="#expositions">Expositions</a><a href="#comprendre">Comprendre la photo</a><a href="#applications">Applications</a></div><div class="footer-foot"><span>Club Photo de Béruges · FEPS</span><span>© <span id="year"></span> Club Photo de Béruges</span></div></footer><style id="feps-offline-notice-style">
+#feps-offline-notice[hidden]{display:none!important}
+#feps-offline-notice{position:fixed;z-index:2147483000;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(540px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid #d17934;border-radius:12px;background:#fff8ec;color:#29241e;box-shadow:0 10px 34px rgba(32,32,30,.2);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#feps-offline-notice .feps-offline-mark{flex:none;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#e97432;color:#fff;font-weight:800}
+#feps-offline-notice .feps-offline-text{flex:1}
+#feps-offline-notice button{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:#29241e;font-size:24px;line-height:1;cursor:pointer}
+#feps-offline-notice button:hover{background:#f0e7d9}
+@media(max-width:480px){#feps-offline-notice{bottom:calc(10px + env(safe-area-inset-bottom));font-size:13px;padding:11px 12px}}
+</style>
+<aside id="feps-offline-notice" role="status" aria-live="polite" hidden>
+  <span class="feps-offline-mark" aria-hidden="true">!</span>
+  <span class="feps-offline-text"><strong>Hors connexion.</strong> Pas de connexion Internet. Les pages déjà visitées et enregistrées restent accessibles.</span>
+  <button type="button" aria-label="Fermer le message" title="Fermer">×</button>
+</aside>
+<script id="feps-offline-notice-script">
+(function(){
+  var notice=document.getElementById("feps-offline-notice");
+  if(!notice)return;
+  var storageKey="feps-offline-warning-shown";
+  var alreadyWarned=false;
+  var timer=null;
+  try{alreadyWarned=sessionStorage.getItem(storageKey)==="1";}catch(e){}
+  function hide(){notice.hidden=true;if(timer){clearTimeout(timer);timer=null;}}
+  function show(){
+    if(alreadyWarned)return;
+    alreadyWarned=true;
+    try{sessionStorage.setItem(storageKey,"1");}catch(e){}
+    notice.hidden=false;
+    if(timer)clearTimeout(timer);
+    timer=setTimeout(hide,1000);
+  }
+  function online(){
+    hide();
+    alreadyWarned=false;
+    try{sessionStorage.removeItem(storageKey);}catch(e){}
+  }
+  notice.querySelector("button").addEventListener("click",hide);
+  if(navigator.onLine){try{sessionStorage.removeItem(storageKey);}catch(e){}alreadyWarned=false;}
+  if(!navigator.onLine||window.__FEPS_OFFLINE_CACHED__)show();
+  window.addEventListener("offline",show);
+  window.addEventListener("online",online);
+  if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message",function(event){
+    if(event.data&&event.data.type==="FEPS_OFFLINE_CACHE")show();
+  });
+})();
+</script>
+<script id="feps-live-update">
 (function () {
   if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("./service-worker.js", {
-      scope: "./",
-      updateViaCache: "none"
-    }).then(function (registration) {
-      return registration.update();
-    }).catch(function (error) {
+  function primeCurrentPage() {
+    var worker = navigator.serviceWorker.controller;
+    if (!worker) return;
+    var urls = [location.href];
+    if (window.performance && performance.getEntriesByType) {
+      performance.getEntriesByType("resource").forEach(function (entry) {
+        if (entry.name) urls.push(entry.name);
+      });
+    }
+    worker.postMessage({ type: "FEPS_PRIME_CACHE", urls: Array.from(new Set(urls)) });
+  }
+  navigator.serviceWorker.addEventListener("controllerchange", primeCurrentPage, { once: true });
+  navigator.serviceWorker.register("./service-worker.js", {
+    scope: "./",
+    updateViaCache: "none"
+  }).then(function (registration) {
+    registration.update().catch(function (error) {
       console.warn("La vérification de mise à jour du site a échoué.", error);
     });
+  }).catch(function (error) {
+    console.warn("L’enregistrement du mode hors connexion a échoué.", error);
   });
 })();
 </script>
