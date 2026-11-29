@@ -95,3 +95,11 @@ body{font-size:17px}
 .learning .simulator-band{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:21px;margin-bottom:7px}
 .learning .simulator-band small{margin:0}
 .learning .simulator-kind{display:inline-flex;align-items:center;padding:3px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(243,240,232,.82);color:var(--muted);font-size:9px;line-height:1.2;letter-spacing:.02em;white-space:nowrap}
+
+/* Titres des sections : même typographie que la citation de l’accueil */
+.feature h2 em,
+.club-id h2 em,
+.agenda h2 em,
+.gallery h2 em,
+.learning h2 em,
+.applications h2 em{font:inherit;letter-spacing:inherit}
