@@ -1,0 +1,7 @@
+CORRECTIF V25 - ERREUR DE SYNTAXE POWERSHELL
+
+Remplacer les quatre fichiers de scripts fournis a la racine du depot local.
+
+La version precedente contenait des apostrophes typographiques dans des chaines PowerShell delimitees par des apostrophes droites. Windows PowerShell les interpretait comme des fermetures de chaine, ce qui provoquait les erreurs de syntaxe signalees. Ces caracteres ont ete retires des scripts. Les accents francais sont conserves en Windows-1252 (ANSI), avec fins de ligne Windows. Les fichiers BAT restent en ASCII/CRLF.
+
+L'import de theme reste lance directement par ajouter-theme.bat. Le renouvellement de saison reste separe dans nouvelle-saison.bat et supprime les themes/photos sans sauvegarde apres confirmation. Supprimer manuellement l'ancien restaurer-index.bat s'il est encore present.

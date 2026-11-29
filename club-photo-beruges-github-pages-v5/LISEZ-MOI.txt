@@ -1,0 +1,7 @@
+MISE À JOUR — CARTES DES SIMULATEURS (V17)
+
+Décompressez l’archive à la racine du dépôt local et autorisez le remplacement des fichiers.
+
+Les cartes de la section Comprendre présentent désormais le titre et le résumé au-dessus du visuel, puis le lien de lancement en dessous. La zone d’image est élargie. Les illustrations PASM, diaphragme et RVB restent animées avec une pause de deux secondes ; le RAW montre une photo générée qui se révèle sous sa mosaïque de photosites.
+
+Les PNG et la photo JPG servent d’images fixes aux visiteurs ayant activé la réduction des animations.

@@ -1,0 +1,7 @@
+MISE À JOUR V21 — SIMULATEURS ET GIF HYPERFOCALE
+
+Décompresser l’archive à la racine du dépôt local et accepter le remplacement des fichiers.
+
+La bande supérieure de chaque carte affiche le numéro dans le bon ordre (01 à 05) et une étiquette à droite : « Apprendre » pour les trois premiers simulateurs, « Comprendre » pour RAW et Couleur. Le masque du GIF est resserré le long de l’épaule et de la manche gauche afin que le feuillage voisin soit flouté avec le reste de l’arrière-plan.
+
+Ouvrir index.html en local pour vérifier le résultat. Aucun commit ni push n’est effectué.

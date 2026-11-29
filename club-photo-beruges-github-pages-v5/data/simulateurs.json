@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Le triangle d’exposition",
+    "file": "apps/simulateurs/triangle.html",
+    "version": "Fichier fourni"
+  },
+  {
+    "title": "Modes de prise de vue PASM",
+    "file": "apps/simulateurs/modes-pasm.html",
+    "version": "v1"
+  },
+  {
+    "title": "Du capteur au développement RAW",
+    "file": "apps/simulateurs/raw-developpement.html",
+    "version": "Fichier fourni"
+  },
+  {
+    "title": "La couleur en photographie",
+    "file": "apps/simulateurs/couleurs.html",
+    "version": "v4.10"
+  }
+]

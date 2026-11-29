@@ -1,0 +1,11 @@
+MISE A JOUR V24 - IMPORT DE THEMES ET NOUVELLE SAISON
+
+Decompresser a la racine du depot local et remplacer les fichiers ajouter-theme.bat et ajouter-theme.ps1. Ajouter les nouveaux fichiers nouvelle-saison.bat et nouvelle-saison.ps1.
+
+ajouter-theme.bat revient au lancement direct de l'import du theme : il ouvre le selecteur de dossier, sans menu de choix.
+
+nouvelle-saison.bat est le script separe pour demarrer une nouvelle saison. Il affiche un avertissement, puis demande O avant de supprimer definitivement le dossier themes et ses photos, de vider la galerie de index.html et de supprimer un eventuel indexold.html. Aucune sauvegarde n'est creee.
+
+Supprimer manuellement l'ancien restaurer-index.bat s'il est encore present dans le depot : les archives ZIP ne suppriment pas automatiquement les fichiers existants.
+
+Les fichiers BAT sont en ASCII avec fins de ligne Windows (CRLF). Les fichiers PowerShell sont en Windows-1252 (ANSI), compatibles avec Windows PowerShell 5.1 en francais.

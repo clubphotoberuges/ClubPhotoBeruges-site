@@ -1,0 +1,7 @@
+MISE À JOUR V20 — DÉTOURAGE DU PORTRAIT
+
+Décompresser à la racine du dépôt local et accepter le remplacement des fichiers.
+
+Le masque du GIF a été redessiné autour des épaules et des manches du pull, avec une transition plus progressive. Le flou d’arrière-plan est modéré. L’image fixe reste prévue pour les navigateurs qui réduisent les animations.
+
+Vérifier en ouvrant index.html en local. Aucun commit ni push n’est effectué par cette archive.

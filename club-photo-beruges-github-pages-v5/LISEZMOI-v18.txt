@@ -1,0 +1,7 @@
+MISE À JOUR V18 — SIMULATEUR MISE AU POINT ET HYPERFOCALE
+
+Installation : décompresser cette archive à la racine du dépôt local du site et accepter le remplacement des fichiers existants. Les dossiers sont déjà organisés selon leur emplacement dans le site.
+
+Cette mise à jour ajoute une cinquième carte dans « Comprendre », intègre le simulateur autonome version 7, et ajoute une animation photographique où le sujet reste net tandis que l’arrière-plan se floute puis retrouve sa netteté. L’image JPEG sert d’affiche fixe lorsque le navigateur réduit les animations.
+
+Après installation, ouvrir index.html en local pour vérifier la préversion, puis effectuer vous-même le commit et le push avec GitHub Desktop lorsque vous serez satisfait.

@@ -1,0 +1,9 @@
+MISE A JOUR V23 - GESTION DES THEMES
+
+Decompresser a la racine du depot et remplacer les quatre fichiers fournis.
+
+Supprimer manuellement l'ancien fichier restaurer-index.bat : une archive ZIP ne retire pas automatiquement les anciens fichiers du depot.
+
+Option 2 : apres avoir saisi 2 et appuye sur Entree, le script demande une confirmation. Saisir O puis Entree supprime definitivement le dossier themes, toutes ses photos et l'eventuel indexold.html, sans creer de sauvegarde. L'index est conserve hors de la galerie des themes.
+
+Les fichiers BAT sont en ASCII avec fins de ligne Windows (CRLF). Les fichiers PowerShell sont en Windows-1252 (ANSI), pour Windows PowerShell 5.1 francais. Le fichier previsualiser-site.bat reste present pour lancer l'apercu local.

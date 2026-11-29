@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Exposition & Filtres",
+    "file": "apps/exposition-filtres/index.html",
+    "version": "v91",
+    "download": "telechargements/archive-pwa-bureau-2026-11-26-v91.zip"
+  },
+  {
+    "title": "Logiciel de retouche du Club Photo de Béruges",
+    "file": "apps/retouche/retouche-v086.html",
+    "version": "v0.86",
+    "download": "telechargements/logiciel-retouche-beruges-v086.zip"
+  }
+]

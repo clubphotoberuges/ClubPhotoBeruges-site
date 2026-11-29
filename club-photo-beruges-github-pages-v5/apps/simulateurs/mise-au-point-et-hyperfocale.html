@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Pascal RICHARD - Club photo de Béruges">
+<meta name="description" content="Simulateur autonome de mise au point, profondeur de champ et hyperfocale. Comparez neuf formats depuis le même point de vue et observez la profondeur de champ.">
+<meta name="theme-color" content="#19221f">
+<meta name="color-scheme" content="light">
+<title>Club photo de Béruges — Mise au point et profondeur de champ</title>
+<style>:root{color-scheme:light;--paper:#f4f2ec;--ink:#232b28;--muted:#66725f;--line:#d6ddce;--dark:#19221f;--gold:#dfc578;--green:#b9ce9e;--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 var(--sans)}button,input,select{font:inherit}button,input,select,a,summary{touch-action:manipulation}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}[hidden]{display:none!important}svg{display:block}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,canvas:focus-visible,.profile-scroll:focus-visible{outline:3px solid #c6a554;outline-offset:3px}button:active:not(:disabled){transform:translateY(1px)}
+.site-header,main{max-width:1440px;margin:auto;padding-left:26px;padding-right:26px}.site-header{padding-top:9px;padding-bottom:9px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{display:flex;gap:10px;align-items:center}.brand-mark{width:33px;height:33px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--paper)}.brand strong{font-size:20px;letter-spacing:-.5px;font-weight:800}.header-label{font-size:9px;color:var(--muted);letter-spacing:1.2px}main{padding-top:14px;padding-bottom:18px}.intro{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:14px}.eyebrow{display:none}h1{font:normal clamp(28px,3vw,37px)/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.8px;margin:0 0 5px}.intro p:last-child{font-size:12px;color:var(--muted);margin:0;max-width:770px}.intro-actions{display:flex;gap:7px;align-items:stretch}.button{min-height:44px;border:1px solid #cbd4c2;background:transparent;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 11px;font-size:11px;color:var(--ink);white-space:nowrap}.button:hover{background:#e7ebdc}.button>span{font-size:20px;line-height:1}.intro-actions .zoom-demo{background:#e2e9d7;color:#3d5831;border-color:#b8c7a8}
+.workbench{background:var(--dark);color:#e9eedf;border:1px solid #25372b;border-radius:12px;overflow:hidden;box-shadow:0 7px 24px #1520180d}.bench-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:10px 18px 4px}.bench-heading h2{font-size:13px;font-weight:550;margin:0}.quiet-button{border:1px solid #45563e;background:transparent;color:#bdcfa9;border-radius:5px;min-height:36px;padding:7px 10px;font-size:10px}.quiet-button:hover{background:#2e3b2c}.profile-note{font-size:10px;color:#b4c5a3;margin:0;padding:0 18px 10px;line-height:1.6}.scroll-hint{display:none;font-size:10px;color:#d2c28f;margin:0;padding:0 14px 8px}.profile-scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#647c53 #243529;background:#203026;scrollbar-width:thin}.depth-track{min-width:900px;width:100%}.scene-wrap{position:relative;height:320px;overflow:hidden;background:#e4e9db}.scene-wrap canvas{display:block;width:100%;height:100%;cursor:crosshair}.scene-tag{position:absolute;top:12px;left:15px;color:#42543b;background:#f0f3e8eb;border:1px solid #b2bea0;border-radius:4px;padding:5px 8px;font:10px var(--mono);letter-spacing:.2px;pointer-events:none}.scene-instruction{position:absolute;top:12px;right:16px;color:#69785e;background:#f0f3e8db;border-radius:4px;padding:5px 8px;font-size:9px;pointer-events:none}.ruler-section{padding:0;background:#203026}#ruler{display:block;width:100%;height:92px;cursor:crosshair}.axis-caption{padding:8px 18px 5px;display:flex;justify-content:space-between;gap:12px;color:#a7bc93;font-size:9px;line-height:1.7}.ruler-key{display:flex;gap:6px;align-items:center;white-space:nowrap}.ruler-key i,.dof-readout i{display:inline-block;width:9px;height:9px;border-radius:2px;background:#a7c987}.ruler-key b{color:var(--gold);font-size:15px;font-weight:400;margin-left:4px}.ruler-key em{font:10px var(--mono);font-style:normal;color:#a6cdd2;margin-left:5px}
+.focus-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:4px 18px 10px}.focus-presets button{min-width:0;min-height:36px;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #45543b;border-radius:5px;background:transparent;color:#c6d2b8;padding:5px;font-size:10px}.focus-presets b{font:11px var(--mono);color:#d7dbbe}.focus-presets button[aria-pressed=true]{border-color:#c7ae65;background:#393c29;color:#f1ddb0}.focus-presets button[aria-pressed=true] b{color:#edd290}.focus-presets button:hover{background:#34402d}
+.controls{display:grid;grid-template-columns:1.05fr 1.3fr 1fr 1.15fr;gap:22px;padding:11px 18px 12px;border-top:1px solid #3b4b35;border-bottom:1px solid #3b4b35;background:#243025}.control{min-width:0}.control>label,.control-heading label{font-size:11px;font-weight:550;color:#d6e1c9}.control-number{font:9px var(--mono);color:#879e73;margin-right:6px}.control-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:23px}.control-heading output{font:20px var(--mono);white-space:nowrap;color:var(--gold);letter-spacing:-.5px}.control p{font-size:9px;color:#a8bd92;line-height:1.5;margin:5px 0 0}.control p strong{font-weight:500;color:#d8dfc5}.format-control>label,#phone-framing>label{display:block;margin-bottom:6px}.control select{display:block;width:100%;min-height:40px;border:1px solid #60714f;border-radius:5px;background:#19271e;color:#e4e6ce;font-size:11px;padding:7px 25px 7px 9px}.control option{background:#233326;color:#e4e6ce}.control input[type=range]{width:100%;min-height:29px;margin:4px 0 0;padding:0;accent-color:var(--gold);cursor:pointer;background:transparent}.range-labels{display:flex;justify-content:space-between;gap:8px;color:#a0b58a;font-size:8px;margin-top:-2px}input:disabled{opacity:.4;cursor:default}
+.readings{display:grid;grid-template-columns:1fr 1.4fr 1.3fr;align-items:center;gap:5px 26px;padding:12px 18px 10px}.focus-readout,.dof-readout,.hyper-readout{min-width:0}.focus-readout>span,.hyper-readout>div>span{display:block;font-size:10px;color:#b2c29e}.focus-readout>output{display:inline-block;font:27px/1.2 var(--mono);color:var(--gold);margin:3px 8px 0 0}.focus-readout p{display:inline-block;font-size:9px;color:#c4d2ae;margin:0}.dof-readout h3{font-size:10px;font-weight:500;margin:0 0 5px;color:#cbdcba;display:flex;align-items:center;gap:6px}.limits{display:grid;grid-template-columns:1fr 1fr;gap:14px}.limits span{display:block;font-size:9px;color:#a6ba94;margin-bottom:2px}.limits output{font:19px var(--mono);color:#dbe9c9}.hyper-readout{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.hyper-readout>div>output{font:21px var(--mono);color:#a6cdd2}.hyper-button{min-height:40px;border:1px solid #72969a;background:#284043;color:#c7e2df;border-radius:5px;padding:8px 10px;display:flex;justify-content:space-between;gap:10px;font-size:10px}.hyper-button:hover{background:#355457}.hyper-button[aria-pressed=true]{background:#42615e;border-color:#b4d2cb}.format-note{grid-column:1;color:#a8bc94;font-size:8px;line-height:1.5;margin:2px 0 0}.constant-note{grid-column:2/-1;font-size:8px;line-height:1.5;color:#90a581;margin:2px 0 0}
+.learning-message{border-top:1px solid #3c4e35;background:#202b23;padding:10px 18px 12px}.learning-message h2{font-size:12px;font-weight:550;color:#e0e9ce;margin:0 0 3px}.learning-message p{font-size:10px;line-height:1.7;color:#adc097;margin:0;max-width:1100px}.takeaway{display:flex;gap:14px;align-items:center;border:1px solid #d1dcc3;border-radius:8px;background:#e8ecde;padding:11px 16px;margin-top:13px}.takeaway>span{font-size:29px;color:#748656}.takeaway p{font-size:11px;line-height:1.8;color:#5b6e48;margin:0}.takeaway strong{font-weight:650;color:#405433}
+.model-details{font-size:11px;color:var(--muted);line-height:1.8;margin-top:7px}summary{cursor:pointer;min-height:44px;padding:12px 0;width:fit-content}.model-details>div{max-width:1000px;padding:1px 16px;border-left:2px solid #c3cfb3}.model-details h2{font-size:12px;color:#46573c;margin:17px 0 5px}.model-details p{margin:7px 0 11px}.model-details a{color:#486842;text-underline-offset:3px}.model-details table{border-collapse:collapse;width:100%;font-size:10px;margin:12px 0}.model-details th,.model-details td{padding:7px 9px;border-bottom:1px solid #d1dac8;text-align:left}.model-details th{font-weight:650;color:#435a3b}footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:12px;margin-top:16px;font-size:9px;color:#6d7c60}.noscript{padding:20px;background:#f0ddb4;color:#34452b;text-align:center}
+.phone-extra{border-top:1px solid #3c4e35;background:#1d3029;padding:11px 18px}.phone-method{display:flex;align-items:center;gap:15px;justify-content:space-between}.phone-method>span{font-size:11px;color:#d8e4cb}.phone-method>div{display:flex;gap:7px}.phone-method button{min-height:42px;border:1px solid #577662;background:#20382e;color:#c7d9bc;border-radius:5px;padding:7px 12px;font-size:11px}.phone-method button[aria-pressed=true]{border-color:#d1bc79;background:#3c402a;color:#f1dda3}.phone-extra p{font-size:10px;line-height:1.7;color:#bdcdb0;margin:9px 0 0}.phone-extra .phone-footnote{font-size:9px;color:#96b299;margin-top:3px}.zoom-comparison{scroll-margin-top:15px;margin-top:9px;color:#53684c;font-size:11px;line-height:1.8}.zoom-comparison>p{margin:3px 0 11px}.comparison-modes{display:flex;gap:8px;margin:0 0 10px}.comparison-modes button{min-height:44px;border:1px solid #b6c6a7;border-radius:6px;background:#edf0e6;color:#526748;padding:8px 12px;font-size:11px}.comparison-modes button[aria-pressed=true]{background:#344b33;border-color:#344b33;color:#f0e9c8}.comparison-theory{background:#ede5cc;border-left:3px solid #ae995d;padding:8px 12px;color:#6c5a33}.comparison-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.comparison-grid figure{margin:0;min-width:0}.comparison-grid canvas{display:block;width:100%;max-width:360px;height:auto;aspect-ratio:4/3;background:#203528;border:1px solid #b9c7aa;border-radius:6px;margin:0 auto}.comparison-grid canvas.detail{aspect-ratio:8/3;border-color:#b7a268}.comparison-grid .detail-label{font-size:9px;color:#72633e;margin:10px 0 5px;text-align:center}.comparison-grid figcaption{font-size:11px;line-height:1.7;max-width:360px;padding:8px 2px;margin:0 auto}.comparison-grid strong,.comparison-grid span{display:block}.comparison-grid strong{color:#344d30;font-weight:600}.comparison-grid span{font:10px/1.8 var(--mono);margin-top:3px}.comparison-note{font-size:10px}.comparison-result{padding:11px 13px;background:#e3ebd9;border-left:3px solid #738c59;font-size:11px;color:#405837}
+@media(min-width:901px) and (max-height:850px){.site-header{padding-top:7px;padding-bottom:7px}main{padding-top:10px}.intro{margin-bottom:11px}h1{font-size:31px}.intro p:last-child{font-size:11px}.bench-heading{padding-top:6px}.profile-note{padding-bottom:7px}.controls{padding-top:9px;padding-bottom:9px}.readings{padding-top:9px;padding-bottom:8px}.learning-message{padding-top:8px;padding-bottom:9px}.takeaway{margin-top:10px}}
+@media(max-width:1100px){.intro-actions{flex-direction:column;gap:5px}.intro-actions .button{min-height:36px;padding:6px 9px;font-size:10px}.controls{gap:14px}.control-heading output{font-size:17px}.control-heading label{font-size:10px}.readings{gap:5px 17px}.hyper-readout{gap:6px}.hyper-button{font-size:9px;padding:8px}.header-label{font-size:8px}}
+@media(max-width:960px){.site-header,main{padding-left:18px;padding-right:18px}.scroll-hint{display:block}.controls{grid-template-columns:1fr 1fr;gap:12px 25px}.control-heading output{font-size:22px}.control-heading label,.control>label{font-size:12px}.control select{font-size:12px;min-height:44px}.control input[type=range]{min-height:36px}.focus-presets button{min-height:44px}.readings{grid-template-columns:1fr 1.3fr 1.2fr}.hyper-readout{display:block}.hyper-button{margin-top:5px;width:100%;min-height:42px}.focus-readout p{display:block}.axis-caption{flex-wrap:wrap;gap:2px 12px}.header-label{display:none}}
+@media(max-width:700px){.site-header{padding:11px 14px}.brand strong{font-size:18px}.brand-mark{width:30px;height:30px}main{padding:14px 12px}.intro{display:block;margin-bottom:12px}h1{font-size:29px}.intro p:last-child{font-size:11px;line-height:1.7}.intro-actions{flex-direction:row;margin-top:10px;gap:7px}.intro-actions .button{flex:1;min-height:44px;white-space:normal;font-size:10px}.bench-heading{padding:8px 12px 5px;gap:8px}.bench-heading h2{font-size:11px;max-width:230px}.quiet-button{min-height:44px;font-size:9px;padding:6px 8px}.profile-note{padding:0 12px 8px;font-size:9px;line-height:1.7}.scroll-hint{padding-left:12px;font-size:9px}.axis-caption{padding:8px 12px 5px;font-size:8px}.ruler-key{font-size:8px}.focus-presets{padding:5px 12px 10px;gap:5px}.focus-presets button{flex-direction:column;gap:1px;min-height:44px;font-size:10px}.controls{padding:12px;gap:14px 15px}.control-heading{flex-wrap:wrap;gap:2px}.control-heading label,.control>label,#phone-framing>label{font-size:11px}.control-number{display:none}.control-heading output{font-size:20px}.control p{font-size:9px}.control select{font-size:11px;padding-left:6px;min-height:44px}.range-labels{font-size:8px}.readings{grid-template-columns:1fr 1.25fr;gap:9px 15px;padding:12px}.focus-readout>output{font-size:25px}.focus-readout p{font-size:9px}.dof-readout h3{font-size:9px}.limits{gap:8px}.limits span{font-size:8px}.limits output{font-size:17px}.hyper-readout{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px}.hyper-button{width:auto;margin:0;min-height:44px;font-size:10px;padding:8px 12px}.hyper-readout>div>output{font-size:20px}.format-note,.constant-note{grid-column:1/-1;margin:0;font-size:8px}.learning-message{padding:11px 12px}.learning-message h2{font-size:12px;line-height:1.5}.learning-message p{font-size:10px}.takeaway{padding:11px 12px;gap:10px;margin-top:11px}.takeaway p{font-size:10px}.takeaway>span{font-size:25px}.phone-extra{padding:12px}.phone-method{display:block}.phone-method>div{margin-top:8px}.phone-method button{flex:1;min-height:44px;font-size:10px;padding:7px}.comparison-grid{grid-template-columns:1fr;gap:15px}.comparison-modes{flex-direction:column;gap:7px}.comparison-modes button{font-size:10px;text-align:left}.comparison-theory,.comparison-result{font-size:10px}.comparison-grid figcaption{font-size:10px}.model-details{font-size:10px}.model-details table{font-size:8px}.model-details th,.model-details td{padding:7px 5px}.model-details h2{font-size:11px}footer{font-size:8px;gap:15px}footer>span:last-child{text-align:right;max-width:180px}}
+@media(max-width:370px){.brand strong{font-size:17px}.intro-actions{flex-direction:column;gap:5px}.control-heading output{font-size:18px}.controls{gap:12px}.limits output{font-size:15px}.bench-heading h2{max-width:190px}}
+@supports(padding:max(0px)){body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<noscript><p class="noscript">JavaScript doit être activé pour utiliser ce simulateur. Sur iPhone et iPad, ouvrez une version hébergée dans Safari si l’aperçu du fichier est inactif.</p></noscript>
+<header class="site-header"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><path d="m8 4 8 14M16 4 8 18M3 12h18"/></svg></span><strong>Club photo de Béruges</strong></div><span class="header-label">MISE AU POINT & PROFONDEUR DE CHAMP</span></header>
+<main>
+  <section class="intro"><div><p class="eyebrow">Choisir ce qui sera net</p><h1>La netteté, vue de profil.</h1><p>Faites le point sur un élément, puis observez comment l’ouverture et la focale étendent ou réduisent la zone de netteté.</p></div><div class="intro-actions"><button class="button zoom-demo" id="zoom-demo" type="button">Voir l’effet du zoom numérique</button><button class="button" id="reset" type="button"><span aria-hidden="true">↺</span> Revenir au départ</button></div></section>
+  <section class="workbench" aria-label="Simulateur de profondeur de champ">
+    <div class="bench-heading"><h2>De l’appareil au lointain : voir où se trouve la netteté</h2><button class="quiet-button" id="guides" type="button" aria-pressed="true">Repères visibles</button></div>
+    <p class="profile-note">Schéma de profil · flou accentué pour rendre les écarts de netteté visibles. La bande verte suit les limites optiques calculées.</p>
+    <p class="scroll-hint">↔ Sur petit écran, faites glisser ensemble la scène et son échelle.</p>
+    <div class="profile-scroll" tabindex="0" aria-label="Scène et barre des distances. Défilement horizontal sur petit écran."><div class="depth-track" id="depth-track">
+      <div class="scene-wrap" id="scene-wrap"><canvas id="scene" width="1100" height="320" role="img" tabindex="0" aria-label="Vue de profil : un photographe avec son appareil sur trépied à gauche, des fleurs, des bancs, des arbres et le sujet à 6 mètres."></canvas><span class="scene-tag" id="scene-tag">PLEIN FORMAT · 60 MM · f/2,8 · POINT 6 m</span><span class="scene-instruction">Cliquez sur un élément pour faire le point</span></div>
+      <div class="ruler-section"><canvas id="ruler" width="1100" height="92" role="img" tabindex="0" aria-label="Barre de distances alignée avec les éléments au-dessus. Cliquez pour déplacer la mise au point."></canvas></div>
+    </div></div>
+    <div class="axis-caption"><span>Même échelle non linéaire pour la scène et la barre · distances depuis l’appareil</span><span class="ruler-key"><i></i> Netteté acceptable <b>│</b> Point <em>H</em> Hyperfocale</span></div>
+    <div class="focus-presets" role="group" aria-label="Faire le point sur un sujet"><button type="button" data-plane="flowers" aria-pressed="false"><span>Fleurs</span><b>2 m</b></button><button type="button" data-plane="person" aria-pressed="true"><span>Sujet</span><b>6 m</b></button><button type="button" data-plane="houses" aria-pressed="false"><span>Façades</span><b>25 m</b></button><button type="button" data-plane="landscape" aria-pressed="false"><span>Paysage</span><b>∞</b></button></div>
+    <div class="controls">
+      <div class="control format-control"><label for="format"><span class="control-number">01</span> Format</label><select id="format"><option value="phone">iPhone 17 Pro</option><option value="m43">Micro 4/3</option><option value="apsc">APS-C</option><option value="full" selected>Plein format</option><option value="66">Moyen format 6 × 6</option><option value="67">Moyen format 6 × 7</option><option value="69">Moyen format 6 × 9</option><option value="45">Grand format 4 × 5″</option><option value="810">Grand format 8 × 10″</option></select><p id="format-hint">36 × 24 mm · cadre 3:2</p></div>
+      <div class="control"><div id="generic-framing"><div class="control-heading"><label for="framing"><span class="control-number">02</span> Focale réelle</label><output id="framing-value" for="framing">60 mm</output></div><input id="framing" type="range" min="20" max="200" step="10" value="60" aria-describedby="framing-hint"><div class="range-labels" aria-hidden="true"><span>Large</span><span>Serré</span></div></div><div id="phone-framing" hidden><label for="phone-preset"><span class="control-number">02</span> Focale réelle · module</label><select id="phone-preset"><option value="13">2,22 mm · ultra grand-angle</option><option value="24" selected>6,765 mm · principal</option><option value="100">16,891 mm · téléobjectif</option><option value="200">16,891 mm · télé recadré ×2</option></select></div><p id="framing-hint"><span id="real-focal">Pas de 10 mm · champ horizontal approché entre formats.</span></p></div>
+      <div class="control"><div class="control-heading"><label for="aperture"><span class="control-number">03</span> Ouverture</label><output id="aperture-value" for="aperture">f/2,8</output></div><input id="aperture" type="range" min="0" max="33" step="1" value="6" aria-describedby="aperture-hint"><div class="range-labels" id="aperture-extremes" aria-hidden="true"><span>f/1,4 · ouvert</span><span>f/64 · fermé</span></div><p id="aperture-hint">Fermer étend la profondeur de champ.</p></div>
+      <div class="control"><div class="control-heading"><label for="focus"><span class="control-number">04</span> Mise au point</label><output id="focus-value" for="focus">6 m</output></div><input id="focus" type="range" min="0" max="1000" step="any" value="350" aria-describedby="focus-hint"><div class="range-labels" aria-hidden="true"><span id="focus-min">Proche</span><span>∞ · loin</span></div><p id="focus-hint">Le plan choisi est le plus net.</p></div>
+    </div>
+      <aside class="readings" aria-label="Résultats des calculs"><div class="focus-readout"><span>Mise au point</span><output id="focus-big">6 m</output><p id="focus-status">Sur le personnage</p></div><div class="dof-readout"><h3><i aria-hidden="true"></i> Zone de netteté acceptable</h3><div class="limits"><div><span>Premier plan net</span><output id="near">5,3 m</output></div><div><span>Dernier plan net</span><output id="far">7,0 m</output></div></div></div><div class="hyper-readout"><div><span>Distance hyperfocale</span><output id="hyper">42,9 m</output></div><button type="button" class="hyper-button" id="hyperfocal">Faire le point à H <span aria-hidden="true">→</span></button></div><p class="format-note" id="format-note">Capteur 24 × 36 mm</p><p class="constant-note" id="constant-note">Champ horizontal approché entre formats · pas de 10 mm.<br>L’exposition est compensée automatiquement.</p></aside>
+    <div class="phone-extra" id="phone-extra" hidden><div class="phone-method" id="phone-method"><span>Même cadrage, deux chemins</span><div role="group" aria-label="Choisir le module utilisé"><button id="phone-native" type="button" aria-pressed="true">Module télé</button><button id="phone-main" type="button" aria-pressed="false">Principal 6,765 mm recadré</button></div></div><p id="phone-path"></p><p class="phone-footnote">Flou optique uniquement · modules imposés, sans bascule automatique · pas de mode Portrait</p></div>
+    <div class="learning-message" aria-live="polite"><h2 id="lesson-title">Le personnage est net ; observez les éléments autour de lui.</h2><p id="lesson-text">Fermez le diaphragme pour élargir la zone verte. Cliquez sur un banc, un arbre ou sur la barre pour déplacer le plan de mise au point.</p></div>
+  </section>
+  <details class="zoom-comparison" id="zoom-comparison" hidden><summary>Voir l’effet du zoom numérique et de la focale</summary><div class="comparison-modes" role="group" aria-label="Choisir la comparaison"><button id="compare-isolated" type="button" aria-pressed="false">Même capteur : focale ou recadrage ×2</button><button id="compare-real" type="button" aria-pressed="true">Comparer les modules de l’iPhone</button></div><p id="comparison-context"></p><p class="comparison-theory" id="comparison-theory" hidden>L’objectif à focale doublée est théorique : il sert à isoler l’effet optique. L’iPhone ne possède pas cet objectif.</p><div class="comparison-grid"><figure><canvas class="overview" id="compare-native" width="480" height="360" role="img" aria-label="Première vue d’ensemble"></canvas><p class="detail-label">Même rectangle de l’image · détail ×4</p><canvas class="detail" id="compare-native-detail" width="440" height="165" role="img" aria-label="Détail agrandi quatre fois de la première image"></canvas><figcaption><strong id="native-title">Module télé</strong><span id="native-dof"></span></figcaption></figure><figure><canvas class="overview" id="compare-main" width="480" height="360" role="img" aria-label="Seconde vue d’ensemble"></canvas><p class="detail-label">Même rectangle de l’image · détail ×4</p><canvas class="detail" id="compare-main-detail" width="440" height="165" role="img" aria-label="Détail agrandi quatre fois de la seconde image"></canvas><figcaption><strong id="main-title">Principal 6,765 mm recadré</strong><span id="main-dof"></span></figcaption></figure></div><p class="comparison-result" id="comparison-result"></p><p class="comparison-note">Le point de vue, le cadrage et la mise au point sont identiques. La loupe agrandit simplement le rectangle doré, sans ajouter de flou. Les limites de profondeur de champ indiquées restent calculées pour le critère de la vue d’ensemble. La perte de résolution et les traitements d’image ne sont pas simulés.</p></details>
+  <div class="takeaway"><span aria-hidden="true">◎</span><p><strong>À cadrage et ouverture identiques, un grand format donne moins de profondeur de champ.</strong> La focale s’adapte à la largeur du format par pas de 10 mm. Le schéma garde les mêmes distances pour rendre les variations de profondeur de champ faciles à suivre.</p></div>
+  <details class="model-details"><summary>Comprendre la comparaison et l’hyperfocale</summary><div><h2>Un critère commun pour juger la netteté</h2><p>La netteté n’a pas une frontière physique : le flou augmente progressivement. La bande verte correspond à un cercle de confusion jugé acceptable sur une image de <strong>24 cm de haut, observée à 50 cm</strong>, avec un cercle limite de <strong>0,30 mm sur cette image</strong>. Le seuil sur le capteur vaut donc sa hauteur divisée par 800. Un agrandissement plus grand ou une observation plus proche demanderait un seuil plus exigeant.</p><h2>Comment les formats sont comparés</h2><p>Le point de vue et la distance de mise au point restent identiques quand vous changez de format, dans les limites du modèle hors macro. La focale est adaptée à la <strong>largeur du support</strong> pour conserver approximativement le champ horizontal : focale suivante = focale de départ × largeur suivante / largeur de départ. Le résultat est arrondi au pas de 10 mm, dans la plage du curseur. Ainsi, <strong>50 mm en plein format devient 80 mm en 6 × 6</strong> : 50 × 56 / 36 ≈ 77,8 mm. Ce choix concerne le champ horizontal ; l’équivalence fondée sur la diagonale donnerait une autre valeur. Le cadre carré montre davantage de hauteur. La référence de cadrage est conservée lors des changements successifs de format pour éviter l’accumulation des arrondis ; un réglage manuel de la focale établit une nouvelle référence. Le curseur propose des focales réelles sans décimales, par pas de 10 mm. Sur l’iPhone, le module ou recadrage disponible dont le champ horizontal est le plus proche est sélectionné ; ses focale et ouverture physiques restent fixes. À même ouverture f/N, une focale plus longue implique une pupille d’entrée plus grande et une profondeur de champ plus faible.</p><p>Les fenêtres utiles 6 × 6, 6 × 7, 6 × 9, 4 × 5″ et 8 × 10″ sont indicatives et varient selon le matériel. Les réglages libres de ces formats servent à comparer la géométrie optique ; ils ne décrivent pas un catalogue d’objectifs disponibles. Le téléphone utilise désormais trois modules distincts et leurs ouvertures fixes.</p><h2>iPhone 17 Pro : trois focales réelles</h2><p>Les focales affichées sont les longueurs focales physiques des objectifs, issues des métadonnées de photos publiées. Le recadrage numérique est indiqué séparément : il ne modifie ni la focale réelle ni l’ouverture. Les valeurs sont arrondies à l’affichage.</p>
+<table><thead><tr><th>Module</th><th>Focale réelle</th><th>Ouverture fixe</th><th>Recadrage</th></tr></thead><tbody><tr><td>Ultra grand-angle</td><td>2,22 mm</td><td>f/2,2</td><td>×1</td></tr><tr><td>Principal</td><td>6,765 mm</td><td>f/1,78</td><td>×1</td></tr><tr><td>Téléobjectif</td><td>16,8906 mm</td><td>f/2,8</td><td>×1</td></tr><tr><td>Même téléobjectif recadré</td><td>16,8906 mm</td><td>f/2,8</td><td>×2</td></tr></tbody></table>
+<p>Avec le téléobjectif recadré ×2, le simulateur conserve la moitié centrale de chaque dimension : environ un quart de la surface. Il modélise ainsi la géométrie du recadrage 48 vers 12 MP qualifié par Apple de « qualité optique ». La focale reste de 16,8906 mm.</p><p><strong>Dimensions actives estimées, pas données de fabrication :</strong> Apple ne fournit pas les dimensions actives en millimètres dans cette fiche. Pour chaque module, elles sont reconstruites à partir de la focale physique, du champ équivalent publié et d’un cadre 4:3 : diagonale active ≈ √(36² + 24²) × f physique / f équivalente ; hauteur = 0,6 × diagonale. L’estimation donne environ 5,91 × 4,43 mm (ultra), 9,76 × 7,32 mm (principal) et 5,85 × 4,38 mm (télé). Les champs équivalents annoncés sont arrondis et la correction de distorsion peut modifier le champ réel : les résultats sont donc pédagogiques, sans précision de calibration constructeur.</p>
+<h2>Zoom optique et recadrage numérique</h2><p>Les équations optiques restent les mêmes. Un changement de module ou un zoom optique change la focale physique et parfois le capteur. Un recadrage numérique conserve l’objectif et l’ouverture ; il conserve une partie plus petite de l’image, puis l’agrandit. Pour un facteur de recadrage linéaire k, la surface utilisée est divisée par k².</p><p>À <strong>hauteur d’image affichée identique</strong>, le recadrage agrandit aussi les cercles de flou. Le seuil acceptable sur le capteur doit être divisé par k : c recadré = c initial / k. Le modèle calcule donc c = hauteur active recadrée / 800, tout en conservant f et N physiques. La profondeur de champ acceptable peut se réduire après recadrage, même si les rayons et le flou initial au niveau du capteur n’ont pas changé. Remplacer seulement f par k × f donnerait un résultat erroné.</p><p>Les boutons comparent deux chemins vers le même cadrage : téléobjectif de 16,8906 mm (sans recadrage ou avec recadrage ×2) et module principal de 6,765 mm recadré (×4,17 ou ×8,33). Les ouvertures natives restent respectivement f/2,8 et f/1,78 ; on compare les deux chemins disponibles, pas deux zooms théoriques à même capteur et même ouverture. La baisse de résolution, le bruit, le HDR, la fusion des caméras et les interpolations ne sont pas représentés. Aucun flou logiciel Portrait n’est ajouté. Les modules sont imposés ; les bascules automatiques et les limites de mise au point du téléphone réel ne sont pas simulées.</p>
+<h2>Isoler l’effet du zoom numérique</h2><p>Le bouton « Voir l’effet du zoom numérique » prépare un exemple avec le téléobjectif recadré ×2 et une mise au point à 2 m. Il compare le recadrage ×2 du module télé à une <strong>optique théorique de focale physique doublée</strong>, sur le même capteur de départ, à la même ouverture f/2,8. Les focales physiques comparées sont environ 16,89 mm et 33,78 mm ; l’iPhone ne possède pas l’objectif de 33,78 mm. Le point de vue, le cadrage et la mise au point sont communs. À f/2,8, doubler la focale double aussi le diamètre de la pupille d’entrée : cette différence explique le flou plus grand de la focale optique dans cet exemple.</p><p>Chaque loupe agrandit ×4 le même rectangle de la vue d’ensemble ; elle n’ajoute pas de flou. Les chiffres de profondeur de champ restent attachés au critère d’observation de la vue d’ensemble. L’agrandissement sert à rendre les écarts observables, sans modifier le modèle optique. Le bouton « Comparer les modules de l’iPhone » conserve l’autre comparaison, avec les deux modules réels et leurs ouvertures propres.</p><h2>Faire le point à l’hyperfocale</h2><p>L’hyperfocale H est la plus courte distance de mise au point qui place l’infini dans la zone de netteté acceptable. Avec ce modèle d’objectif mince, la zone s’étend alors de H/2 à l’infini. L’infini est à la limite du critère choisi : il n’est pas aussi net que le plan exact de mise au point. Faire le point sur l’infini repousse la limite proche et perd de la profondeur de champ à l’avant.</p><h2>Le modèle, en quelques mots</h2><p>Le calcul utilise la focale réelle f, l’ouverture N et le cercle de confusion c : <strong>H = f² / (N × c) + f</strong>, avec des unités identiques. Les limites et le flou sont calculés avec l’objectif mince. En posant A = f² / (N × c), la limite proche est A × s / (A + s − f) et la limite lointaine A × s / (A − s + f), cette dernière valant l’infini si s ≥ H. La distance de mise au point s est mesurée depuis le plan de la lentille mince ; toutes les longueurs doivent utiliser la même unité. Pour un point situé à la distance z, le diamètre du flou vaut f² × |z − s| / [N × z × (s − f)]. Ces expressions sont une dérivation géométrique de la lentille mince, pas des ajustements propres à un format. Les plans du sujet, de l’objectif et du support sont parallèles ; les bascules de chambre ne sont pas représentées.</p><p>La scène principale est un <strong>schéma vu de profil</strong>, et non la vue à travers l’objectif. L’appareil est à gauche ; les positions des éléments et la barre de distances utilisent exactement la même échelle non linéaire. Le photographe, les noms et les annotations restent nets pour la lecture du schéma. Le flou des objets est une illustration gaussienne continue, <strong>accentuée pour l’apprentissage</strong> : son rayon est proportionnel au rapport entre le cercle de défocalisation calculé et le cercle limite acceptable, avec un maximum visuel. Il ne modifie jamais les distances calculées ni les limites vertes. Le plan exact de mise au point reste parfaitement net ; le flou augmente progressivement de part et d’autre. La géométrie des dessins reste fixe quand la focale ou le format change, afin de suivre les distances. Les comparaisons de zoom conservent leurs vues depuis l’appareil et leur rendu optique non accentué. Le cadrage est stabilisé pendant la mise au point : la variation de champ des objectifs réels est ignorée. Le modèle est destiné à des distances hors macro. La luminosité est compensée pour isoler la netteté. <strong>La diffraction et les aberrations ne sont pas représentées</strong> : fermer à f/64 étend ici la zone géométrique sans montrer la perte de détails par diffraction.</p><h2>Sources et conventions du simulateur</h2><p><a href="https://support.apple.com/fr-fr/125090" target="_blank" rel="noopener noreferrer">Apple — iPhone 17 Pro, caractéristiques techniques</a> : modules, ouvertures, champs couverts et définitions 48 et 12 MP. Les longueurs focales physiques sont également visibles dans les légendes des photos de l’<a href="https://www.digitalcameraworld.com/tech/iphones/iphone-17-pro-max-review" target="_blank" rel="noopener noreferrer">essai avec photographies et métadonnées de Digital Camera World</a> et dans le <a href="https://gadgetzamurai.jp/2026/10/16/iphone17-pro-camera-macro-zoom-photo-test/" target="_blank" rel="noopener noreferrer">relevé EXIF de 18 prises de vue d’un iPhone 17 Pro</a>. Les dimensions actives sont des estimations déduites, selon la méthode indiquée ci-dessus.</p><p><a href="https://lenspire.zeiss.com/photo/app/uploads/2022/02/technical-article-depth-of-field-and-bokeh.pdf" target="_blank" rel="noopener noreferrer">H. H. Nasse, ZEISS — Depth of Field and Bokeh (2010)</a>, pages numérotées 8–14 et 19–20 : géométrie, formats, hyperfocale et conditions d’observation. ZEISS emploie notamment une convention fondée sur la diagonale ; le seuil hauteur / 800 du présent outil est un choix commun de sortie, pas une valeur constructeur imposée.</p><p><a href="https://graphics.stanford.edu/courses/cs178/applets/dof.html" target="_blank" rel="noopener noreferrer">Marc Levoy, Stanford — Depth of field</a> : lentille mince, cercle de confusion et construction géométrique des limites. Les formules affichées ici sont les expressions du modèle implémenté, avec le terme +f conservé dans H.</p></div></details>
+  <footer><span>Club photo de Béruges</span><span>Vue de profil pédagogique · diffraction non représentée</span></footer>
+</main>
+<script>/* Géométrie en mètres dans la scène ; calcul optique en millimètres.
+   Le critère de netteté se rapporte à une sortie de même hauteur. */
+const DepthLab=(()=>{
+  // Focales physiques des métadonnées EXIF ; équivalents et ouvertures Apple.
+  // Les dimensions actives sont estimées par le champ diagonal publié (4:3),
+  // et ne sont pas présentées comme des dimensions de silicium constructeur.
+  const PHONE_MODULES=[
+    {id:'ultra',name:'Ultra grand-angle',equiv:13,f:2.22,N:2.2},
+    {id:'main',name:'Principal',equiv:24,f:6.765,N:1.78},
+    {id:'tele',name:'Téléobjectif',equiv:100,f:16.8906,N:2.8}
+  ].map(p=>{const diagonal=Math.hypot(36,24)*p.f/p.equiv;return {...p,w:diagonal*.8,h:diagonal*.6};});
+  const PHONE_PRESETS=[13,24,100,200];
+  const FORMATS=[
+    {id:'phone',name:'iPhone 17 Pro',w:PHONE_MODULES[1].w,h:PHONE_MODULES[1].h,note:'Trois modules · ouvertures fixes · sans flou Portrait'},
+    {id:'m43',name:'Micro 4/3',w:17.3,h:13,note:'Capteur 17,3 × 13 mm'},
+    {id:'apsc',name:'APS-C',w:23.5,h:15.6,note:'Profil 23,5 × 15,6 mm'},
+    {id:'full',name:'Plein format',w:36,h:24,note:'Capteur 24 × 36 mm'},
+    {id:'66',name:'Moyen format 6 × 6',w:56,h:56,note:'Fenêtre utile indicative : 56 × 56 mm'},
+    {id:'67',name:'Moyen format 6 × 7',w:69,h:56,note:'Fenêtre utile indicative : 69 × 56 mm'},
+    {id:'69',name:'Moyen format 6 × 9',w:84,h:56,note:'Fenêtre utile indicative : 84 × 56 mm'},
+    {id:'45',name:'Grand format 4 × 5″',w:120,h:96,note:'Fenêtre utile indicative : 120 × 96 mm'},
+    {id:'810',name:'Grand format 8 × 10″',w:240,h:192,note:'Fenêtre utile indicative : 240 × 192 mm'}
+  ];
+  const APERTURES=[1.4,1.6,1.8,2,2.2,2.5,2.8,3.2,3.5,4,4.5,5,5.6,6.3,7.1,8,9,10,11,13,14,16,18,20,22,25,29,32,36,40,45,51,57,64];
+  const PLANES=[{id:'flowers',name:'Fleurs',d:2},{id:'person',name:'Personne',d:6},{id:'houses',name:'Façades',d:25},{id:'landscape',name:'Paysage',d:Infinity}];
+  const SCENE_ITEMS=[
+    {id:'flowers',kind:'flowers',name:'Fleurs',on:'les fleurs proches',d:2},
+    {id:'bench-near',kind:'bench',name:'Banc',on:'le banc proche',d:3.2},
+    {id:'tree-near',kind:'tree',name:'Arbre',on:'l’arbre proche',d:4.5,seed:721},
+    {id:'person',kind:'person',name:'Sujet',on:'le personnage',d:6},
+    {id:'tree-far',kind:'tree',name:'Arbre',on:'l’arbre derrière le sujet',d:8.5,seed:882},
+    {id:'bench-far',kind:'bench',name:'Banc',on:'le banc éloigné',d:12},
+    {id:'flowers-far',kind:'flowers',name:'Fleurs',on:'les fleurs éloignées',d:18},
+    {id:'houses',kind:'house',name:'Façade',on:'la façade',d:25},
+    {id:'landscape',kind:'landscape',name:'Lointain',on:'le paysage lointain',d:Infinity}
+  ];
+  const DEFAULTS={format:'full',eq:60,aperture:6,focus:6,phonePreset:24,phoneMethod:'native'};
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  // Les commandes libres utilisent des focales réelles par pas de 10 mm.
+  // Le modèle optique reste continu pour les modules fixes du téléphone.
+  function focalRange(format){return {min:Math.ceil(12*format.h/240)*10,max:Math.floor(200*format.h/240)*10,step:10};}
+  function snapFocal(f,format){const r=focalRange(format);return clamp(Math.round(f/10)*10,r.min,r.max);}
+  const fr=(v,n=1)=>v.toLocaleString('fr-FR',{maximumFractionDigits:n});
+  function distance(d){if(!Number.isFinite(d))return '∞';if(d>=1000)return fr(d/1000,2)+' km';if(d<1)return fr(d*100,1)+' cm';return fr(d,d<10?2:1)+' m';}
+  function model(state){
+    let format=FORMATS.find(f=>f.id===state.format)||FORMATS[3];
+    const phone=format.id==='phone',aperture=clamp(Math.round(+state.aperture),0,APERTURES.length-1);
+    const phonePreset=PHONE_PRESETS.includes(+state.phonePreset)?+state.phonePreset:24;
+    const phoneMethod=state.phoneMethod==='main'&&phonePreset>=100?'main':'native';
+    const module=phone?PHONE_MODULES.find(p=>p.id===(phoneMethod==='main'?'main':phonePreset===13?'ultra':phonePreset===24?'main':'tele')):null;
+    const crop=module?phonePreset/module.equiv:1;
+    if(phone)format={...format,w:module.w/crop,h:module.h/crop};
+    const eq=phone?module.f*24/format.h:clamp(+state.eq,12,200),N=phone?module.N:APERTURES[aperture];
+    const f=phone?module.f:eq*format.h/24;
+    return optics({format,eq,aperture,N,f,focus:state.focus,phone,phonePreset,phoneMethod,module,crop});
+  }
+  function optics(m){
+    const {f,N,format}=m,c=format.h/800,minFocus=Math.max(.02,f*.0012);
+    const focus=m.focus===Infinity?Infinity:Math.max(minFocus,+m.focus||6);
+    const s=focus*1000,A=f*f/(N*c),H=(A+f)/1000;
+    const near=focus===Infinity?A/1000:A*s/(A+s-f)/1000;
+    const far=focus>=H*(1-1e-12)?Infinity:A*s/(A-s+f)/1000;
+    return {...m,c,minFocus,focus,H,near,far,pupil:f/N};
+  }
+  function zoomComparison(state,kind='real'){
+    if(kind!=='isolated')return {a:model({...state,format:'phone',phoneMethod:'native'}),b:model({...state,format:'phone',phoneMethod:'main'}),kind:'real'};
+    const sensor=PHONE_MODULES.find(p=>p.id==='tele');
+    const focus=state.focus===Infinity?Infinity:Math.max(+state.focus||6,.02,sensor.f*2*.0012);
+    const b=model({...state,focus,format:'phone',phonePreset:200,phoneMethod:'native'});
+    const a=optics({...b,format:{...b.format,w:sensor.w,h:sensor.h,name:'Optique théorique'},f:sensor.f*2,crop:1,module:{...sensor,f:sensor.f*2,name:'Optique théorique'},phoneMethod:'theoretical'});
+    return {a,b,kind:'isolated'};
+  }
+  function circle(m,d){
+    const iz=d===Infinity?0:1/(d*1000),is=m.focus===Infinity?0:1/(m.focus*1000);
+    return m.f*m.f/m.N*Math.abs(iz-is)/(1-m.f*is);
+  }
+  function acceptable(m,d){return circle(m,d)<=m.c*(1+1e-9);}
+  function focusValue(m){if(m.focus===Infinity)return 0;return 1000*Math.log1p(10/m.focus)/Math.log1p(10/m.minFocus);}
+  function focusFromValue(v,m){if(+v<=0)return Infinity;return 10/Math.expm1(+v/1000*Math.log1p(10/m.minFocus));}
+  function rulerX(d){return d===Infinity?1:d/(d+6);}
+  function axisGeometry(width){width=Math.round(width);const left=125,right=width-40,span=right-left;return {left,right,span,x:d=>left+span*rulerX(d),distance:x=>{const t=clamp((x-left)/span,0,1);return t>=1-1e-9?Infinity:6*t/(1-t);}};}
+  function project(x,y,d,m,w,h){const scale=m.eq/24*h/d;return {x:w/2+x*scale,y:h/2-(y-.9)*scale,scale};}
+  return {FORMATS,APERTURES,PLANES,SCENE_ITEMS,DEFAULTS,PHONE_MODULES,PHONE_PRESETS,clamp,focalRange,snapFocal,fr,distance,model,zoomComparison,circle,acceptable,focusValue,focusFromValue,rulerX,axisGeometry,project};
+})();
+</script>
+<script>/* Toute la scène est dessinée à partir de coordonnées réelles.
+   La focale et la position sont appliquées par une seule projection. */
+const FocalDrawing=(()=>{
+  function polygon(ctx,points,fill,stroke){
+    if(!points.length||points.some(p=>!p))return;
+    ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();
+    if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=.8;ctx.stroke();}
+  }
+  function ellipse(ctx,x,y,rx,ry,color){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();}
+  function rounded(ctx,x,y,w,h,r,fill,stroke){
+    ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}
+  }
+  function seeded(seed){let a=seed>>>0;return()=>{a+=0x6d2b79f5;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+  return {polygon,ellipse,rounded,seeded};
+})();
+
+class FocalScene{
+  constructor(canvas,width=960,height=640){
+    this.canvas=canvas;canvas.width=width;canvas.height=height;this.width=width;this.height=height;this.ctx=canvas.getContext('2d');
+    const rnd=FocalDrawing.seeded(71823);
+    this.stones=Array.from({length:650},()=>({x:(rnd()-.5)*5.6,z:-30+rnd()*71,size:.012+rnd()*.037,color:rnd()<.5?'#aeb1a0':'#8e9d8c'}));
+    this.objects=[...[-12,-6,0,6,12].map((x,i)=>({kind:'house',x,z:22,index:i})),
+      ...[-1,5,11,18,28,39].flatMap((z,i)=>[{kind:'tree',x:-3.9-.1*(i%2),z,height:2.9+(i%3)*.2,seed:200+i},{kind:'tree',x:3.9,z:z+1.5,height:2.9+(i%2)*.25,seed:600+i}]),
+      {kind:'person',x:1.35,z:6,color:'#668c9b',id:'B'},{kind:'person',x:0,z:0,color:'#c87a4a',id:'A'}].sort((a,b)=>b.z-a.z);
+  }
+  render(m,{guides=true}={}){
+    this.m=m;const ctx=this.ctx,w=this.width,h=this.height;
+    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);ctx.fillStyle='#b7d0d1';ctx.fillRect(0,0,w,h/2);
+    ctx.fillStyle='#95a27c';ctx.fillRect(0,h/2,w,h/2);
+    const far=[[-130,0,220],[-130,3,220],[-90,7,220],[-60,3.7,220],[-22,6.5,220],[12,3,220],[52,6,220],[88,4,220],[130,7,220],[130,0,220]];
+    this.poly(far,'#91aaa2');
+    this.poly([[-90,0,120],[-90,2.1,120],[-61,3.2,120],[-30,1.8,120],[0,3.1,120],[27,1.4,120],[59,2.8,120],[90,2,120],[90,0,120]],'#849c83');
+    this.ground();
+    for(const object of this.objects){
+      const p=this.p(object.x,1,object.z);if(!p||p.x<-w*2||p.x>w*3)continue;
+      if(object.kind==='house')this.house(object);
+      else if(object.kind==='tree')this.tree(object);
+      else this.person(object);
+    }
+    if(guides){this.guide(0,0,'A','#f1bb87',-.44);this.guide(1.35,6,'B','#b2dae3',.44);}
+    return {canvas:this.canvas,model:m};
+  }
+  p(x,y,z){return FocalLab.project({x,y,z},this.m,this.width,this.height);}
+  poly(points,color,stroke){FocalDrawing.polygon(this.ctx,points.map(([x,y,z])=>this.p(x,y,z)),color,stroke);}
+  panel(x0,y0,x1,y1,z,color,stroke){this.poly([[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z]],color,stroke);}
+  ground(){
+    const ctx=this.ctx,near=-this.m.distance+.06;
+    this.poly([[-3,0,near],[3,0,near],[3,0,120],[-3,0,120]],'#a5ad99');
+    for(const side of [-1,1]){
+      const a=side*3,b=side*3.13;
+      this.poly([[a,.012,near],[b,.012,near],[b,.012,120],[a,.012,120]],'#c9c8ac');
+      this.poly([[side*3.18,0,near],[side*3.45,0,near],[side*3.45,0,120],[side*3.18,0,120]],'#6f8965');
+    }
+    for(const stone of this.stones){
+      const p=this.p(stone.x,.003,stone.z);if(!p||p.y<this.height/2||p.y>this.height+3||p.x<0||p.x>this.width)continue;
+      const size=Math.min(7,stone.size*p.scale);ctx.fillStyle=stone.color;ctx.fillRect(p.x,p.y,size,Math.max(.5,size*.24));
+    }
+    for(let z=-28;z<=26;z+=2){
+      if(z+this.m.distance<.5)continue;
+      for(const side of [-1,1])this.poly([[side*3.02,.018,z],[side*3.12,.018,z],[side*3.12,.018,z+.035],[side*3.02,.018,z+.035]],'#90987e');
+    }
+  }
+  house(o){
+    const x=o.x,z=o.z,left=x-2.6,right=x+2.6,wallTop=2.4,roofTop=3.4;
+    const colors=['#c8bd9f','#e0cfaa','#dac6a0','#d9d0b7','#c6b99b'],wall=colors[o.index];
+    // Les pignons et le toit possèdent aussi des coordonnées en profondeur.
+    const side=x>=0?left:right;
+    this.poly([[side,0,z],[side,0,z+3],[side,wallTop,z+3],[side,wallTop,z]],'#b3ad90');
+    this.poly([[left-.15,wallTop,z],[x,roofTop,z],[x,roofTop,z+3],[left-.15,wallTop,z+3]],'#8d7963');
+    this.poly([[x,roofTop,z],[right+.15,wallTop,z],[right+.15,wallTop,z+3],[x,roofTop,z+3]],'#9d8164');
+    this.panel(left,0,right,wallTop,z,wall);
+    this.poly([[left-.15,wallTop,z],[x,roofTop,z],[right+.15,wallTop,z]],'#a78060');
+    this.panel(left,2.25,right,2.4,z,'#e6d8b6');this.panel(left,.10,right,.23,z,'#b5ad91');
+    const windows=[[-1.75,1.45],[-.65,1.45],[.65,1.45],[1.75,1.45],[-1.75,.45],[1.75,.45]];
+    for(const [dx,y] of windows){
+      this.panel(x+dx-.27,y-.07,x+dx+.27,y+.65,z-.006,'#f0e3bf');
+      this.panel(x+dx-.21,y,x+dx+.21,y+.58,z-.01,'#425e59');
+      this.panel(x+dx-.36,y-.02,x+dx-.27,y+.6,z-.016,'#75866c');this.panel(x+dx+.27,y-.02,x+dx+.36,y+.6,z-.016,'#75866c');
+      this.panel(x+dx-.02,y,x+dx+.02,y+.58,z-.02,'#b7c1a2');this.panel(x+dx-.21,y+.29,x+dx+.21,y+.32,z-.022,'#b7c1a2');
+    }
+    this.panel(x-.29,0,x+.29,1.14,z-.02,'#566751');this.panel(x-.23,.12,x+.23,.97,z-.025,'#65755d');
+    this.panel(x+.15,.5,x+.19,.56,z-.03,'#d6c28f');
+    this.panel(x+1.3,2.9,x+1.56,3.6,z+1,'#b4a184');
+    this.panel(x+1.25,3.55,x+1.61,3.65,z+.99,'#8a806b');
+    for(let y=.35;y<2.2;y+=.23)this.panel(left,y,right,y+.008,z-.002,'#c3bda1');
+  }
+  tree(o){
+    const p=this.p(o.x,0,o.z);if(!p)return;const ctx=this.ctx,s=p.scale,rnd=FocalDrawing.seeded(o.seed);
+    ctx.save();ctx.translate(p.x,p.y);ctx.scale(s,-s);
+    ctx.strokeStyle='#6d6b51';ctx.lineWidth=.11;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,o.height*.66);ctx.moveTo(0,o.height*.38);ctx.lineTo(-.4,o.height*.7);ctx.moveTo(0,o.height*.48);ctx.lineTo(.4,o.height*.77);ctx.stroke();
+    for(let i=0;i<31;i++){const angle=rnd()*Math.PI*2,r=Math.sqrt(rnd())*.73;FocalDrawing.ellipse(ctx,Math.cos(angle)*r,o.height-.65+Math.sin(angle)*r*.8,.20+rnd()*.21,.19+rnd()*.22,['#738859','#7e925f','#91a06c','#a3ac77'][i%4]);}
+    ctx.restore();
+  }
+  person(o){
+    const ctx=this.ctx,p=this.p(o.x,0,o.z);if(!p)return;
+    const shadow=Array.from({length:24},(_,i)=>{const a=i*Math.PI/12;return[o.x+Math.cos(a)*.36,.002,o.z+Math.sin(a)*.13];});
+    ctx.save();ctx.globalAlpha=.20;this.poly(shadow,'#314c3e');ctx.restore();
+    ctx.save();ctx.translate(p.x,p.y);ctx.scale(p.scale,-p.scale);
+    const poly=(pts,c)=>FocalDrawing.polygon(ctx,pts.map(([x,y])=>({x,y})),c);
+    poly([[-.17,.94],[-.19,.14],[-.055,.13],[.012,.78],[.065,.13],[.19,.14],[.16,.95]],'#465550');
+    poly([[-.16,.85],[-.14,.19],[-.08,.19],[-.01,.85]],'#617068');
+    poly([[.035,.85],[.095,.19],[.15,.19],[.125,.88]],'#3c4a45');
+    poly([[-.20,.17],[-.21,.035],[-.025,0],[-.025,.12],[-.07,.17]],'#35433e');
+    poly([[.07,.16],[.035,.025],[.235,0],[.24,.06],[.16,.18]],'#35433e');
+    poly([[-.20,1.35],[-.30,1.20],[-.32,.87],[-.24,.84],[-.16,1.12],[-.17,.95],[.17,.95],[.17,1.12],[.25,.85],[.33,.88],[.29,1.22],[.18,1.35]],o.color);
+    poly([[-.20,1.30],[-.22,1.18],[-.17,.99],[-.15,1.27]],o.id==='A'?'#a9613e':'#4f7380');
+    poly([[.14,1.30],[.17,1.04],[.13,.97],[.04,.97],[.08,1.29]],o.id==='A'?'#b76d44':'#597f8c');
+    FocalDrawing.ellipse(ctx,-.282,.85,.046,.066,'#cba17a');FocalDrawing.ellipse(ctx,.287,.85,.046,.066,'#cba17a');
+    ctx.fillStyle='#c59a74';ctx.fillRect(-.065,1.30,.13,.18);
+    poly([[-.13,1.36],[-.07,1.38],[0,1.31],[.075,1.38],[.13,1.36],[.05,1.28],[-.05,1.28]],o.id==='A'?'#e2ac77':'#94b7bc');
+    FocalDrawing.ellipse(ctx,0,1.55,.112,.145,'#d4ae85');
+    FocalDrawing.ellipse(ctx,-.105,1.53,.025,.039,'#c9a17b');FocalDrawing.ellipse(ctx,.105,1.53,.025,.039,'#c9a17b');
+    poly([[-.108,1.53],[-.12,1.62],[-.08,1.685],[0,1.70],[.082,1.675],[.115,1.62],[.106,1.55],[.07,1.60],[-.03,1.63],[-.09,1.59]],'#514b3d');
+    ctx.strokeStyle='#826d51';ctx.lineWidth=.008;ctx.beginPath();ctx.moveTo(-.027,1.48);ctx.quadraticCurveTo(0,1.466,.03,1.48);ctx.stroke();
+    FocalDrawing.ellipse(ctx,-.044,1.55,.009,.007,'#5f5b49');FocalDrawing.ellipse(ctx,.044,1.55,.009,.007,'#5f5b49');
+    ctx.restore();
+  }
+  guide(x,z,id,color,offset){
+    const top=this.p(x+offset,1.7,z),bottom=this.p(x+offset,0,z),label=this.p(x+offset,1.13,z),ctx=this.ctx;
+    if(!top||!bottom||top.x<8||top.x>this.width-8)return;
+    ctx.save();ctx.strokeStyle=color;ctx.lineWidth=1;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(top.x,top.y);ctx.lineTo(bottom.x,bottom.y);ctx.stroke();ctx.setLineDash([]);
+    for(const y of [top.y,bottom.y]){ctx.beginPath();ctx.moveTo(top.x-4,y);ctx.lineTo(top.x+4,y);ctx.stroke();}
+    const ly=FocalLab.clamp(label.y,23,this.height-25);FocalDrawing.rounded(ctx,label.x-10,ly-10,20,20,5,'#243d34ed',color);
+    ctx.fillStyle=color;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 12px sans-serif';ctx.fillText(id,label.x,ly+.5);ctx.restore();
+  }
+}
+</script>
+<script>const DepthBlur=(()=>{const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));function canvas(w,h){const c=document.createElement("canvas");c.width=w;c.height=h;return c;}
+  function gaussianBlur(source,sigma) {
+    if(sigma<0.01)return source;
+    const w=source.width,h=source.height,out=canvas(w,h),ctx=out.getContext('2d');
+    const img=source.getContext('2d').getImageData(0,0,w,h),data=img.data;
+    let a=new Float32Array(data.length),b=new Float32Array(data.length);
+    for(let i=0;i<data.length;i+=4){const al=data[i+3]/255;a[i]=data[i]*al;a[i+1]=data[i+1]*al;a[i+2]=data[i+2]*al;a[i+3]=data[i+3];}
+    const variance=sigma*sigma,r=Math.floor((Math.sqrt(1+4*variance)-1)/2);
+    const mix=clamp((variance-r*(r+1))/(2*(r+1)),0,1);
+    const outer=mix/(2*r+3),inner=(1-mix)/(2*r+1)+outer;
+    function pass(src,dst,horizontal) {
+      const major=horizontal?h:w, minor=horizontal?w:h, stride=horizontal?4:w*4, line=horizontal?w*4:4;
+      for(let j=0;j<major;j++){
+        const base=j*line;
+        for(let c=0;c<4;c++){
+          let sum=0;for(let k=-r;k<=r;k++)sum+=src[base+clamp(k,0,minor-1)*stride+c];
+          for(let i=0;i<minor;i++){
+            const edges=src[base+clamp(i-r-1,0,minor-1)*stride+c]+src[base+clamp(i+r+1,0,minor-1)*stride+c];
+            dst[base+i*stride+c]=sum*inner+edges*outer;
+            sum+=src[base+clamp(i+r+1,0,minor-1)*stride+c]-src[base+clamp(i-r,0,minor-1)*stride+c];
+          }
+        }
+      }
+    }
+    for(let i=0;i<3;i++){pass(a,b,true);[a,b]=[b,a];pass(a,b,false);[a,b]=[b,a];}
+    for(let i=0;i<data.length;i+=4){const al=a[i+3];data[i+3]=al;const inv=al>0.01?255/al:0;data[i]=a[i]*inv;data[i+1]=a[i+1]*inv;data[i+2]=a[i+2]*inv;}
+    ctx.putImageData(img,0,0);return out;
+  }
+
+return gaussianBlur;})();</script>
+<script>/* Dessin de scène en plans de profondeur. Les calques nets sont réutilisés
+   tant que le cadrage et le format restent identiques. */
+class DepthScene extends FocalScene{
+  constructor(canvas){super(canvas,540,360);this.key='';this.layers=[];this.hits=[];this.guideHits=[];this.cache=new Map();}
+  p(x,y,z){return DepthLab.project(x,y,z+6,this.m,this.width,this.height);}
+  create(){const c=document.createElement('canvas');c.width=this.width;c.height=this.height;return c;}
+  makeLayer(d,draw){
+    const canvas=this.create(),old=this.ctx;this.ctx=canvas.getContext('2d');draw(this.ctx);this.ctx=old;
+    this.layers.push({d,canvas});
+  }
+  build(m,height){
+    this.m=m;this.height=Math.round(height);this.width=Math.round(height*m.format.w/m.format.h);
+    this.canvas.width=this.width;this.canvas.height=this.height;this.ctx=this.canvas.getContext('2d');this.layers=[];this.hits=[];this.cache.clear();
+    const w=this.width,h=this.height;
+    this.makeLayer(Infinity,ctx=>{
+      const sky=ctx.createLinearGradient(0,0,0,h*.65);sky.addColorStop(0,'#a9c5c9');sky.addColorStop(1,'#d6decb');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+      // Le paysage lointain conserve ses positions angulaires : sa taille
+      // projetée varie aussi lors d'un zoom ou d'un recadrage central.
+      ctx.save();ctx.translate(w/2,h/2);ctx.scale(m.eq/60,m.eq/60);ctx.translate(-w/2,-h/2);
+      const landscape=(pts,c)=>FocalDrawing.polygon(ctx,pts.map(([x,y])=>({x:x*w,y:y*h})),c);
+      landscape([[0,.43],[0,.31],[.10,.26],[.17,.29],[.27,.20],[.38,.29],[.49,.25],[.59,.32],[.67,.27],[.78,.31],[.90,.24],[1,.29],[1,.52]],'#8da9a0');
+      landscape([[0,.51],[0,.43],[.13,.37],[.23,.40],[.35,.33],[.49,.41],[.63,.37],[.75,.41],[.86,.35],[1,.39],[1,.54]],'#789783');
+      for(let i=0;i<26;i++){const x=(i+.5)/26*w,y=(.395+.025*Math.sin(i*2.1))*h;ctx.fillStyle=i%2?'#758f75':'#6e8873';ctx.beginPath();ctx.moveTo(x-2,y+6);ctx.lineTo(x,y-5);ctx.lineTo(x+2,y+6);ctx.fill();}
+      ctx.restore();
+      const ground=ctx.createLinearGradient(0,h*.48,0,h);ground.addColorStop(0,'#9caa83');ground.addColorStop(1,'#9ca47b');ctx.fillStyle=ground;ctx.fillRect(0,h*.49,w,h*.51);
+      // Aplat de sol sans texture à fréquence élevée : pas de faux plan net.
+      FocalDrawing.polygon(ctx,[{x:w*.44,y:h*.49},{x:w*.56,y:h*.49},{x:w*.94,y:h},{x:w*.06,y:h}],'#b3b59c');
+      const glow=ctx.createLinearGradient(0,h*.49,0,h);glow.addColorStop(0,'#d2d5b921');glow.addColorStop(1,'#c7c6a000');ctx.fillStyle=glow;ctx.fillRect(0,h*.49,w,h*.51);
+    });
+    this.makeLayer(25,()=>{for(const [i,x]of[-12,-6,0,6,12].entries())this.house({x,z:19,index:i});});
+    this.makeLayer(14,()=>{this.tree({x:-2.5,z:8,height:3.3,seed:882});this.tree({x:2.5,z:8,height:3.5,seed:983});});
+    this.makeLayer(6,()=>this.person({x:0,z:0,color:'#c87a4a',id:'A'}));
+    this.makeLayer(2,ctx=>{
+      const rnd=FocalDrawing.seeded(5519);
+      for(let i=0;i<9;i++){
+        const x=-.36+(rnd()-.5)*.20,top=.78+rnd()*.40,z=-4,p=this.p(x,top,z),b=this.p(x+.025,.12,z),s=p.scale;
+        ctx.strokeStyle='#4c7750';ctx.lineWidth=Math.max(1,s*.008);ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.quadraticCurveTo(p.x+s*.035,p.y+s*.28,p.x,p.y);ctx.stroke();
+        for(let j=0;j<2;j++){const cy=p.y+s*(.16+j*.17),side=j%2?1:-1;ctx.save();ctx.translate(p.x,cy);ctx.rotate(side*-.6);FocalDrawing.ellipse(ctx,side*s*.025,0,s*.055,s*.014,'#527e50');ctx.restore();}
+        for(let j=0;j<7;j++){const a=j*Math.PI*2/7;FocalDrawing.ellipse(ctx,p.x+Math.cos(a)*s*.032,p.y+Math.sin(a)*s*.032,s*.022,s*.028,i%3===0?'#efe8cc':'#d9b1a1');}
+        FocalDrawing.ellipse(ctx,p.x,p.y,s*.021,s*.021,'#b29145');
+      }
+    });
+    for(const [id,x,y,d,bw,bh]of[['flowers',-.36,1.03,2,.35,.75],['person',0,.85,6,.8,1.8],['houses',0,1.3,25,30,4]]){
+      const p=DepthLab.project(x,y,d,m,w,h);this.hits.push({id,d,x:p.x,y:p.y,w:bw*p.scale,h:bh*p.scale});
+    }
+    this.key=[m.format.id,m.eq,height].join('|');
+  }
+  render(m,{height=360,guides=true}={}){
+    const key=[m.format.id,m.eq,height].join('|');if(key!==this.key)this.build(m,height);this.m=m;
+    const ctx=this.ctx;ctx.clearRect(0,0,this.width,this.height);
+    for(const [i,layer]of this.layers.entries()){
+      const sigma=DepthLab.circle(m,layer.d)/m.format.h*this.height/4;
+      // Un écart sous 0,002 px de sigma est invisible ; ce cache n'altère
+      // ni les limites calculées ni le plan parfaitement net.
+      const cacheKey=i+'|'+Math.round(sigma*500),cached=this.cache.get(cacheKey);
+      const image=cached||this.blur(layer.canvas,sigma);
+      if(!cached){if(this.cache.size>28)this.cache.clear();this.cache.set(cacheKey,image);}
+      ctx.drawImage(image,0,0);
+    }
+    this.guideHits=[];if(guides)this.guides(m);
+    return this.canvas;
+  }
+  blur(source,sigma){
+    if(sigma<=4)return DepthBlur(source,sigma);
+    // Les grands flous sont calculés à une définition plus faible pour
+    // préserver la réactivité sur téléphone ; leur taille reste identique.
+    const factor=Math.min(32,sigma/3),small=document.createElement('canvas');
+    small.width=Math.max(1,Math.ceil(source.width/factor));small.height=Math.max(1,Math.ceil(source.height/factor));
+    small.getContext('2d').drawImage(source,0,0,small.width,small.height);
+    const blurred=DepthBlur(small,sigma*small.height/source.height),out=this.create();
+    out.getContext('2d').drawImage(blurred,0,0,out.width,out.height);return out;
+  }
+  guides(m){
+    const ctx=this.ctx,w=this.width,h=this.height,s=h/360;
+    const marker=(x,y,label,focused,d)=>{
+      x=DepthLab.clamp(x,31*s,w-31*s);y=DepthLab.clamp(y,43*s,h-35*s);
+      ctx.save();ctx.lineWidth=1.15*s;ctx.strokeStyle=focused?'#f2d48e':'#e6ead1';ctx.fillStyle='#1d3023ce';
+      ctx.beginPath();ctx.arc(x,y,focused?9*s:5*s,0,Math.PI*2);ctx.stroke();
+      ctx.font=`${9*s}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+      const tw=ctx.measureText(label).width;FocalDrawing.rounded(ctx,x-tw/2-5*s,y+13*s,tw+10*s,16*s,3*s,'#213227db');ctx.fillStyle=focused?'#f2d48e':'#e6ead1';ctx.fillText(label,x,y+21*s);ctx.restore();
+      this.guideHits.push({x,y:y+10*s,w:Math.max(32*s,tw+14*s),h:42*s,d});
+    };
+    const labels=[{d:2,x:-.36,y:1,label:'2 m'},{d:6,x:0,y:1.35,label:'6 m'},{d:25,x:3.2,y:2.6,label:'25 m'}];
+    for(const l of labels){const p=DepthLab.project(l.x,l.y,l.d,m,w,h);if(p.x<8*s||p.x>w-8*s||p.y<12*s||p.y>h-23*s)continue;marker(p.x,p.y,l.label,Math.abs(m.focus-l.d)<.005,l.d);}
+    // Le repère de paysage disparaît quand le cadrage serré le masque
+    // derrière les façades ; il ne doit pas sembler posé sur la personne.
+    const roofTop=h/2-(3.7-.9)*m.eq/24*h/25;
+    if(h*.14+14*s<roofTop)marker(w*.63,h*.14,'∞',m.focus===Infinity,Infinity);
+  }
+  pick(x,y){
+    for(const p of this.guideHits)if(Math.abs(x-p.x)<=p.w/2&&Math.abs(y-p.y)<=p.h/2)return p.d;
+    for(const id of ['flowers','person','houses']){const p=this.hits.find(h=>h.id===id);if(p&&Math.abs(x-p.x)<p.w/2&&Math.abs(y-p.y)<p.h/2)return p.d;}
+    return y<this.height*.49?Infinity:null;
+  }
+}
+
+/* Vue de profil : l'abscisse et la barre de distances utilisent le même axe.
+   Le flou de ce schéma est accentué, avec un rayon continu proportionnel à C/c.
+   Les limites de netteté sont exclusivement celles du modèle optique. */
+class DepthProfile{
+  constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.width=0;this.height=0;this.tiles=new Map();this.cache=new Map();this.bounds=[];this.positions={};}
+  tile(item,u,ratio){
+    const key=item.id+'|'+u+'|'+ratio;if(this.tiles.has(key))return this.tiles.get(key);
+    const sizes={flowers:[62,68],bench:[72,68],tree:[76,181],person:[45,132],house:[67,120],landscape:[62,85]};
+    const [bw,bh]=sizes[item.kind],pad=45;
+    const c=document.createElement('canvas');c.width=Math.ceil((bw+2*pad)*u*ratio);c.height=Math.ceil((bh+2*pad)*u*ratio);
+    const ctx=c.getContext('2d');ctx.scale(u*ratio,u*ratio);ctx.translate(pad+bw/2,pad+bh);
+    const poly=(pts,color)=>FocalDrawing.polygon(ctx,pts.map(([x,y])=>({x,y})),color);
+    const oval=(x,y,rx,ry,col)=>FocalDrawing.ellipse(ctx,x,y,rx,ry,col);
+    const line=(pts,col,width=1)=>{ctx.strokeStyle=col;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();};
+    if(item.kind==='person'){
+      oval(1,-2,23,4,'#5e73532b');
+      poly([[-9,-65],[10,-64],[9,-31],[13,-4],[3,-3],[-3,-39],[-5,-5],[-16,-5],[-12,-34]],'#43574c');
+      poly([[-7,-60],[-2,-60],[-5,-8],[-9,-8]],'#718071');
+      poly([[-16,-7],[-6,-7],[-6,-1],[-22,-1],[-21,-4]],'#253b35');poly([[3,-7],[13,-7],[18,-2],[17,0],[3,0]],'#253b35');
+      poly([[-8,-107],[9,-106],[17,-94],[13,-63],[-12,-63],[-15,-92]],'#be764b');
+      poly([[-8,-106],[-2,-104],[-4,-68],[-12,-68],[-14,-92]],'#dc9b63');
+      line([[7,-99],[12,-83],[7,-65]],'#905d43',5);line([[7,-65],[5,-54]],'#d3aa7d',5);
+      line([[-7,-99],[-17,-79],[-15,-61]],'#dc9b63',7);line([[-15,-61],[-12,-57]],'#d3aa7d',5);
+      ctx.fillStyle='#cfa77d';ctx.fillRect(-5,-114,10,9);
+      oval(-1,-120,12,14,'#d4af84');poly([[-12,-128],[-7,-134],[6,-133],[12,-126],[10,-116],[6,-119],[4,-127]],'#4a4d3f');
+      poly([[-11,-123],[-17,-118],[-11,-116]],'#d4af84');oval(-8,-121,1.1,1.1,'#3d493d');line([[-13,-113],[-8,-112]],'#9b7d61',1);
+      line([[-5,-98],[-6,-77]],'#e8b07a',1);line([[-11,-69],[9,-69]],'#874f36',1);
+    }else if(item.kind==='bench'){
+      oval(0,-1,40,4,'#63744b24');
+      for(let i=0;i<4;i++){ctx.fillStyle=i%2?'#aa8351':'#bc965d';ctx.fillRect(-34,-58+i*8,68,5);line([[-31,-56+i*8],[31,-56+i*8]],'#d5b478',.7);}
+      ctx.fillStyle='#aa7b49';ctx.fillRect(-37,-24,74,7);ctx.fillStyle='#d1ab70';ctx.fillRect(-37,-25,74,3);
+      line([[-25,-60],[-24,-3],[-31,-1]],'#455b50',4);line([[25,-60],[24,-3],[31,-1]],'#455b50',4);
+      line([[-28,-16],[28,-16]],'#455b50',3);line([[-32,-32],[-32,-24]],'#455b50',2);line([[32,-32],[32,-24]],'#455b50',2);
+    }else if(item.kind==='tree'){
+      const rnd=FocalDrawing.seeded(item.seed||721);oval(0,-2,31,5,'#65765022');
+      line([[1,-2],[-2,-93],[10,-132]],'#727157',6);line([[-2,-82],[-19,-113]],'#727157',3.5);line([[0,-69],[22,-113]],'#727157',3.5);
+      for(let i=0;i<30;i++){const a=rnd()*Math.PI*2,r=Math.sqrt(rnd());oval(Math.cos(a)*27*r,-139+Math.sin(a)*28*r,12+rnd()*6,12+rnd()*7,['#71885b','#829464','#9aa576','#647e55'][i%4]);}
+      for(let i=0;i<17;i++){ctx.fillStyle=i%2?'#afbd8b':'#526e4c';ctx.fillRect((rnd()-.5)*46,-164+rnd()*49,1.2,2.5);}
+      line([[1,-35],[1,-12]],'#a29a75',1);
+    }else if(item.kind==='flowers'){
+      const rnd=FocalDrawing.seeded(item.id==='flowers'?528:817);oval(0,-1,29,4,'#62744a1c');
+      for(let i=0;i<7;i++){
+        const x=(i-3)*6,y=-35-rnd()*25;line([[x*.6,0],[x+5,-22],[x,y]],'#63815b',1.5);
+        oval(x+4,-20,7,2.4,'#7e985f');oval(x-3,-12,6,2.2,'#667f52');
+        for(let j=0;j<6;j++){const a=j*Math.PI/3;oval(x+Math.cos(a)*3.9,y+Math.sin(a)*3.9,2.9,3.6,i%3===0?'#d49e94':'#f5eed8');}
+        oval(x,y,2.7,2.7,'#b49a43');
+      }
+    }else if(item.kind==='house'){
+      oval(0,-1,37,4,'#5f704522');ctx.fillStyle='#d5c9a9';ctx.fillRect(-29,-87,58,87);poly([[-35,-86],[0,-116],[35,-86]],'#9b7e61');
+      ctx.fillStyle='#b09671';ctx.fillRect(18,-111,8,18);ctx.fillStyle='#ddcfaf';ctx.fillRect(-30,-85,60,4);
+      for(let row=0;row<2;row++)for(let col=0;col<2;col++){
+        const x=-21+col*28,y=-72+row*33;ctx.fillStyle='#eee4ca';ctx.fillRect(x-2,y-2,17,23);ctx.fillStyle='#50645c';ctx.fillRect(x,y,13,19);ctx.fillStyle='#8da08a';ctx.fillRect(x+6,y,1,19);ctx.fillRect(x,y+8,13,1);ctx.fillStyle='#7d8f71';ctx.fillRect(x-6,y,3,20);ctx.fillRect(x+16,y,3,20);
+      }
+      for(let y=-75;y<-5;y+=9)line([[-27,y],[27,y]],'#b9b394',.45);
+      ctx.fillStyle='#556d5d';ctx.fillRect(-6,-28,12,28);oval(2,-14,1,1,'#d8ca98');
+    }else{
+      poly([[-31,0],[-31,-40],[-16,-65],[-4,-47],[8,-79],[30,-42],[31,0]],'#829a8b');
+      poly([[-31,0],[-31,-22],[-12,-44],[1,-28],[18,-49],[31,-26],[31,0]],'#9bad91');
+      for(let i=0;i<8;i++){const x=-26+i*7;line([[x,0],[x,-13-i%3*4]],'#5e7c60',1);poly([[x-4,-5],[x,-22-i%3*4],[x+4,-5]],'#6e8964');}
+    }
+    const tile={canvas:c,w:bw*u,h:bh*u,pad:pad*u,offsetX:(pad+bw/2)*u,offsetY:(pad+bh)*u};this.tiles.set(key,tile);return tile;
+  }
+  photographer(ctx,x,ground,u){
+    const oval=(x,y,rx,ry,col)=>FocalDrawing.ellipse(ctx,x,y,rx,ry,col);
+    const poly=(pts,col)=>FocalDrawing.polygon(ctx,pts.map(([a,b])=>({x:a,y:b})),col);
+    ctx.save();ctx.translate(x,ground);ctx.scale(u,u);
+    oval(-38,1,57,5,'#61724c27');
+    ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.strokeStyle='#4a5d55';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-8,-100);ctx.lineTo(-35,0);ctx.moveTo(-8,-100);ctx.lineTo(18,0);ctx.moveTo(-8,-100);ctx.lineTo(-8,-2);ctx.stroke();
+    poly([[-67,-72],[-48,-69],[-44,-31],[-38,-3],[-50,-2],[-59,-40],[-66,-1],[-78,-1],[-70,-35]],'#45565d');
+    poly([[-70,-111],[-53,-115],[-37,-98],[-43,-70],[-66,-68],[-77,-91]],'#6e8b8f');
+    ctx.strokeStyle='#79999b';ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(-56,-108);ctx.lineTo(-36,-93);ctx.lineTo(-22,-105);ctx.stroke();
+    ctx.strokeStyle='#cfad8c';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-22,-105);ctx.lineTo(-17,-109);ctx.stroke();
+    oval(-49,-123,11,13,'#d0ae8a');poly([[-60,-128],[-55,-138],[-43,-137],[-36,-129],[-42,-121],[-46,-130]],'#4d544a');poly([[-39,-125],[-32,-119],[-40,-116]],'#d0ae8a');
+    FocalDrawing.rounded(ctx,-31,-116,28,19,3,'#334940','#8b9a7e');ctx.fillStyle='#293b35';ctx.fillRect(-25,-122,12,6);
+    FocalDrawing.rounded(ctx,-4,-114,8,15,2,'#435c4c','#9caa8c');ctx.fillStyle='#dec880';ctx.fillRect(3,-112,3,11);
+    ctx.fillStyle='#c9d6bd';ctx.fillRect(-26,-111,5,4);ctx.fillStyle='#253c35';ctx.fillRect(-76,-4,15,5);ctx.fillRect(-51,-4,19,5);
+    ctx.restore();
+  }
+  render(m,{width=1100,height=320,dpr=1,guides=true}={}){
+    const ratio=Math.min(2,dpr||1),w=Math.round(width),h=Math.round(height),u=Math.min(1.1,h/320);
+    if(this.width!==Math.round(w*ratio)||this.height!==Math.round(h*ratio)||this.ratio!==ratio){
+      this.canvas.width=Math.round(w*ratio);this.canvas.height=Math.round(h*ratio);this.ctx=this.canvas.getContext('2d');this.tiles.clear();this.cache.clear();
+    }
+    this.width=this.canvas.width;this.height=this.canvas.height;this.ratio=ratio;this.logicalWidth=w;this.logicalHeight=h;this.axis=DepthLab.axisGeometry(w);this.m=m;
+    const axis=this.axis,ctx=this.ctx,ground=h-60*u,near=axis.x(m.near),far=axis.x(m.far),point=axis.x(m.focus);
+    this.positions={near,far,focus:point,hyper:axis.x(m.H)};this.bounds=[];
+    ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
+    const sky=ctx.createLinearGradient(0,0,0,ground);sky.addColorStop(0,'#eef0e6');sky.addColorStop(1,'#e0e7d6');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+    ctx.fillStyle='#d8dec5';ctx.fillRect(0,ground,w,h-ground);ctx.strokeStyle='#b6c3a4';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,ground);ctx.lineTo(w,ground);ctx.stroke();
+    if(guides){
+      const green=ctx.createLinearGradient(0,45,0,ground);green.addColorStop(0,'#9fbf6a10');green.addColorStop(1,'#82aa5d45');ctx.fillStyle=green;ctx.fillRect(near,42,Math.max(.5,far-near),ground-42);
+      ctx.strokeStyle='#76975399';ctx.lineWidth=1;ctx.setLineDash([3,5]);for(const x of[near,far]){ctx.beginPath();ctx.moveTo(x,46);ctx.lineTo(x,h);ctx.stroke();}ctx.setLineDash([]);
+    }
+    const rnd=FocalDrawing.seeded(180);ctx.strokeStyle='#a9ba8a';ctx.lineWidth=.7;
+    for(let i=0;i<90;i++){const x=rnd()*w,y=ground+2+rnd()*19;ctx.beginPath();ctx.moveTo(x,y+3);ctx.lineTo(x+2,y);ctx.stroke();}
+    for(const item of DepthLab.SCENE_ITEMS){
+      const x=axis.x(item.d),tile=this.tile(item,u,ratio),relative=DepthLab.circle(m,item.d)/m.c;
+      const sigma=Math.min(13,relative*1.35)*u*ratio,cacheKey=item.id+'|'+Math.round(sigma*100);
+      let c=this.cache.get(cacheKey);
+      if(!c){c=DepthBlur(tile.canvas,sigma);if(this.cache.size>54)this.cache.clear();this.cache.set(cacheKey,c);}
+      ctx.drawImage(c,x-tile.offsetX,ground-tile.offsetY,c.width/ratio,c.height/ratio);
+      const focused=item.d===m.focus||Math.abs(item.d-m.focus)<.005,acceptable=DepthLab.acceptable(m,item.d);
+      this.bounds.push({id:item.id,d:item.d,x:(x-tile.w/2)*ratio,y:(ground-tile.h)*ratio,w:tile.w*ratio,h:tile.h*ratio,sigma:sigma/ratio,acceptable});
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`${item.id==='person'?'600 ':''}${10*u}px sans-serif`;ctx.fillStyle=focused?'#725518':acceptable?'#3d622e':'#65755f';ctx.fillText(item.name,x,ground+29*u);
+      if(guides){ctx.font=`${9*u}px monospace`;ctx.fillStyle=focused?'#8d6b25':'#728266';ctx.fillText(DepthLab.distance(item.d),x,ground+43*u);}
+    }
+    this.photographer(ctx,axis.left-5,ground,u);
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`${10*u}px sans-serif`;ctx.fillStyle='#4d6655';ctx.fillText('Photographe',axis.left-44*u,ground+29*u);
+    ctx.strokeStyle='#667f60';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(axis.left+16,ground-109*u);ctx.lineTo(axis.left+72,ground-109*u);ctx.lineTo(axis.left+66,ground-113*u);ctx.moveTo(axis.left+72,ground-109*u);ctx.lineTo(axis.left+66,ground-105*u);ctx.stroke();
+    if(guides){
+      ctx.strokeStyle='#ae8d35';ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(point,45);ctx.lineTo(point,h);ctx.stroke();ctx.setLineDash([]);
+      const label='Point '+DepthLab.distance(m.focus);ctx.font='600 10px sans-serif';const tw=ctx.measureText(label).width;
+      const lx=DepthLab.clamp(point,tw/2+10,w-tw/2-10);FocalDrawing.rounded(ctx,lx-tw/2-8,42,tw+16,22,4,'#f0e4b7','#d3bd7a');ctx.fillStyle='#765e24';ctx.textAlign='center';ctx.fillText(label,lx,53);
+    }
+    return this.canvas;
+  }
+  pick(x,y){
+    for(const b of this.bounds)if(x>=b.x-7*this.ratio&&x<=b.x+b.w+7*this.ratio&&y>=b.y-8*this.ratio&&y<=b.y+b.h+46*this.ratio)return b.d;
+    const px=x/this.ratio;if(px<this.axis.left||px>this.axis.right||y/this.ratio<38)return null;
+    if(px>=this.axis.right-4)return Infinity;return this.axis.distance(px);
+  }
+}
+
+class DepthRuler{
+  constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext('2d');}
+  draw(m,width=1100,dpr=1){
+    const h=92,ratio=Math.min(2,dpr||1),axis=DepthLab.axisGeometry(width),lineY=36;
+    this.canvas.width=Math.round(width*ratio);this.canvas.height=h*ratio;this.ctx=this.canvas.getContext('2d');this.axis=axis;
+    const ctx=this.ctx;ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,width,h);
+    const text=(t,x,y,color='#b5c6a3',size=10,align='center')=>{ctx.font=`${size}px sans-serif`;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(t,x,y);};
+    const rect=(x,y,w,h,col)=>{ctx.fillStyle=col;ctx.fillRect(x,y,w,h);};
+    const a=axis.x(m.near),b=axis.x(m.far),point=axis.x(m.focus),hx=axis.x(m.H);
+    this.positions={near:a,far:b,focus:point,hyper:hx};
+    rect(axis.left,lineY-7,axis.span,14,'#354b37');rect(a,lineY-7,Math.max(.5,b-a),14,'#b2cc8e');
+    for(const d of[0,2,6,12,25,Infinity]){const x=axis.x(d);rect(x-.5,lineY-11,1,22,'#6f885c');text(d===Infinity?'∞':d+' m',x,lineY+25,'#d2dec1',10);}
+    rect(point-1,lineY-20,2,32,'#e9c778');ctx.fillStyle='#e9c778';ctx.beginPath();ctx.moveTo(point-5,lineY-22);ctx.lineTo(point+5,lineY-22);ctx.lineTo(point,lineY-16);ctx.fill();text('Point',DepthLab.clamp(point,36,width-36),9,'#e9c778',9);
+    rect(hx-.7,lineY+8,1.4,35,'#a8ced2');text('H',hx,lineY+46,'#a8ced2',10);
+    text('APPAREIL',axis.left-44,12,'#9eb48e',8);text('← proche',axis.left-15,75,'#92aa82',8,'right');text('lointain →',axis.right-20,77,'#92aa82',8,'right');
+  }
+}
+</script>
+<script>const DepthApp=(()=>{
+  const $=id=>document.getElementById(id),state={...DepthLab.DEFAULTS};let guides=true,pending=0,lastChange='focus';
+  const renderer=new DepthProfile($('scene')),ruler=new DepthRuler($('ruler'));
+  const compareNative=new DepthScene($('compare-native')),compareMain=new DepthScene($('compare-main'));
+  const planeButtons=Array.from(document.querySelectorAll('[data-plane]'));
+  let height=300,resizePending=0,comparisonKind='real';
+  const current=()=>DepthLab.model(state);
+  // Référence horizontale stable : les arrondis de format en format ne s’accumulent pas.
+  let horizontalReference=current().f/current().format.w;
+  const comparison=()=>DepthLab.zoomComparison(state,comparisonKind);
+  function lesson(m){
+    const atH=Number.isFinite(m.focus)&&Math.abs(m.focus-m.H)<=m.H*1e-8;
+    if(atH)return ['À l’hyperfocale : de H/2 à l’infini.',`Mise au point à ${DepthLab.distance(m.H)} : la zone acceptable commence à ${DepthLab.distance(m.near)} et atteint l’infini. Le plan à H reste le plus net ; l’infini est à la limite du critère.`];
+    if(m.focus===Infinity)return ['Faire le point à l’infini ne maximise pas la profondeur de champ.',`La zone commence à ${DepthLab.distance(m.near)}. Essayez « Faire le point à H » : la limite proche se rapprochera, tout en gardant l’infini acceptable.`];
+    if(m.phone){
+      if(m.phoneMethod==='main')return ['Le recadrage agrandit aussi le flou déjà formé.',`Image obtenue avec le ${DepthLab.fr(m.f,3)} mm physique à f/${DepthLab.fr(m.N,2)}, recadré ×${DepthLab.fr(m.crop,2)}. La focale et l’ouverture restent fixes. À taille d’image identique, le seuil de netteté doit être plus exigeant après recadrage.`];
+      if(m.phonePreset===200)return ['Le téléobjectif est recadré ×2, sa focale reste identique.',`L’objectif reste le ${DepthLab.fr(m.f,3)} mm à f/2,8 du module téléobjectif. La moitié centrale de la largeur et de la hauteur est conservée, puis agrandie. Ce n’est pas un quatrième objectif optique et aucun flou Portrait n’est ajouté.`];
+      return ['Trois modules optiques, trois focales physiques.',`${m.module.name} : ${DepthLab.fr(m.f,3)} mm réels, f/${DepthLab.fr(m.N,2)}. L’ouverture est fixe. ${m.phonePreset===100?'Comparez avec un recadrage du module principal au même cadrage.':'La profondeur de champ est souvent grande avec ces focales très courtes.'}`];
+    }
+    if(lastChange==='format')return ['Comparer les formats avec des focales faciles à lire.',`${m.format.name} : ${DepthLab.fr(m.f,0)} mm réels à f/${DepthLab.fr(m.N,1)}. La focale est adaptée à la largeur du format, puis arrondie au pas de 10 mm : le champ horizontal reste proche. Les objets gardent leurs distances dans le schéma. Une pupille plus grande réduit la profondeur de champ ; changer le format conserve la distance de mise au point.`];
+    if(lastChange==='aperture')return ['Regardez l’image : fermer le diaphragme réduit le flou.',`Le point reste à ${DepthLab.distance(m.focus)} ; observez les fleurs, les bancs et les arbres autour du sujet. À f/${DepthLab.fr(m.N,1)}, la zone s’étend de ${DepthLab.distance(m.near)} à ${DepthLab.distance(m.far)}. Le plan exact de mise au point reste à ${DepthLab.distance(m.focus)}. La luminosité est compensée ; la diffraction n’est pas représentée.`];
+    if(lastChange==='framing')return ['Une focale plus longue réduit la profondeur de champ.',`L’appareil et les objets gardent leurs positions dans ce schéma de profil. La focale réelle est de ${DepthLab.fr(m.f,1)} mm ; le point reste à ${DepthLab.distance(m.focus)}. Observez la largeur de la zone verte et le flou des éléments.`];
+    if(m.focus===2&&!m.phone)return ['Faites varier l’ouverture : observez l’arrière-plan.',`Les fleurs à 2 m sont dans le plan de mise au point. Ouvrez vers f/1,4 pour flouter davantage la personne et les façades, puis fermez vers f/16 pour les rendre plus nettes. La luminosité est compensée pour montrer seulement l’effet sur la netteté.`];
+    return ['Déplacer le point déplace aussi la zone de netteté.',`Le plan à ${DepthLab.distance(m.focus)} est le plus net. Le flou augmente progressivement devant et derrière ; la bande verte repère seulement la netteté jugée acceptable.`];
+  }
+  function update(){
+    let m=current();
+    if(!m.phone){state.eq=DepthLab.snapFocal(m.f,m.format)*24/m.format.h;m=current();}
+    if(m.phone&&m.phonePreset===200&&comparisonKind==='isolated'&&m.focus<DepthLab.PHONE_MODULES[2].f*.0024){state.focus=DepthLab.PHONE_MODULES[2].f*.0024;m=current();}
+    state.focus=m.focus;
+    const range=DepthLab.focalRange(m.format);
+    $('format').value=m.format.id;$('framing').min=range.min;$('framing').max=range.max;$('framing').step=range.step;$('framing').value=m.phone?m.f:Math.round(m.f);$('focus').value=1000-DepthLab.focusValue(m);
+    $('aperture').value=m.phone?DepthLab.APERTURES.reduce((best,n,i)=>Math.abs(n-m.N)<Math.abs(DepthLab.APERTURES[best]-m.N)?i:best,0):m.aperture;
+    $('aperture').disabled=m.phone;$('aperture-extremes').hidden=m.phone;$('phone-preset').value=m.phonePreset;
+    $('generic-framing').hidden=m.phone;$('phone-framing').hidden=!m.phone;$('phone-extra').hidden=!m.phone;
+    $('phone-method').hidden=!m.phone||m.phonePreset<100;
+    $('phone-native').setAttribute('aria-pressed',String(m.phoneMethod==='native'));$('phone-main').setAttribute('aria-pressed',String(m.phoneMethod==='main'));
+    $('phone-native').textContent=m.phonePreset===200?'Télé recadré ×2':'Module télé';
+    $('phone-path').textContent=m.phone?`${m.module.name} · ${DepthLab.fr(m.f,3)} mm physiques · f/${DepthLab.fr(m.N,2)} · recadrage ×${DepthLab.fr(m.crop,2)} · zone active estimée ${DepthLab.fr(m.format.w,2)} × ${DepthLab.fr(m.format.h,2)} mm.`:'';
+    $('framing-value').textContent=DepthLab.fr(m.f,0)+' mm';$('real-focal').textContent=m.phone?DepthLab.fr(m.f,3)+' mm · recadrage ×'+DepthLab.fr(m.crop,2):'Pas de 10 mm · champ horizontal approché entre formats.';
+    $('phone-main').textContent='Principal 6,765 mm recadré';
+    const mainPath=m.phoneMethod==='main';
+    for(const option of $('phone-preset').options||[]){const preset=+option.value;if(preset>=100)option.textContent=mainPath?'6,765 mm · recadrage ×'+DepthLab.fr(preset/24,2):'16,891 mm · télé'+(preset===200?' · recadrage ×2':'');}
+    $('aperture-value').textContent='f/'+DepthLab.fr(m.N,2);$('aperture').setAttribute('aria-valuetext','f/'+DepthLab.fr(m.N,2)+(m.phone?', ouverture fixe du module':''));
+    $('aperture-hint').textContent=m.phone?'Ouverture fixe du module ; aucun flou Portrait.':'Fermer étend la profondeur de champ.';
+    $('framing').setAttribute('aria-valuetext','Focale réelle '+DepthLab.fr(m.f,1)+' millimètres');
+    const focusLabel=DepthLab.distance(m.focus);$('focus-value').textContent=focusLabel;$('focus-big').textContent=focusLabel;$('focus').setAttribute('aria-valuetext',m.focus===Infinity?'Infini':focusLabel);$('focus-min').textContent=DepthLab.distance(m.minFocus)+' · proche';
+    $('near').textContent=DepthLab.distance(m.near);$('far').textContent=DepthLab.distance(m.far);$('hyper').textContent=DepthLab.distance(m.H);
+    const selected=DepthLab.SCENE_ITEMS.find(p=>p.d===m.focus||Math.abs(p.d-m.focus)<.005);
+    const atH=Number.isFinite(m.focus)&&Math.abs(m.focus-m.H)<=m.H*1e-8;
+    $('focus-status').textContent=atH?'À l’hyperfocale':selected?'Sur '+selected.on:'Plan libre';
+    $('hyperfocal').setAttribute('aria-pressed',String(atH));$('hyperfocal').setAttribute('aria-label','Faire la mise au point à l’hyperfocale : '+DepthLab.distance(m.H));
+    $('format-note').textContent=m.phone?`${m.module.name} · ${DepthLab.fr(m.f,3)} mm réels · recadrage ×${DepthLab.fr(m.crop,2)}`:m.format.note;
+    $('format-hint').textContent=m.phone?'3 modules 4:3 · ouvertures fixes':DepthLab.fr(m.format.w,1)+' × '+DepthLab.fr(m.format.h,1)+' mm · cadre '+(m.format.id==='66'?'carré':m.format.id==='full'||m.format.id==='apsc'||m.format.id==='69'?'3:2':'propre au format');
+    $('constant-note').textContent=m.phone?'Modules et ouvertures fixes · sans flou Portrait.':'Conversion de focale au champ horizontal approché · pas de 10 mm.';
+    $('scene-tag').textContent=m.phone?`iPHONE 17 PRO · ${DepthLab.fr(m.f,3)} MM · RECADRAGE ×${DepthLab.fr(m.crop,2)}`:m.format.name.toLocaleUpperCase('fr-FR')+' · '+DepthLab.fr(m.f,1)+' MM';
+    $('scene-tag').textContent+=' · f/'+DepthLab.fr(m.N,2)+' · POINT '+DepthLab.distance(m.focus);
+    $('zoom-comparison').hidden=!m.phone||m.phonePreset<100;
+    if($('zoom-comparison').hidden)$('zoom-comparison').open=false;
+    $('compare-isolated').setAttribute('aria-pressed',String(comparisonKind==='isolated'));$('compare-real').setAttribute('aria-pressed',String(comparisonKind==='real'));
+    $('comparison-theory').hidden=comparisonKind!=='isolated';
+    if(m.phone&&m.phonePreset>=100){
+      const {a,b,kind}=comparison();
+      $('comparison-context').textContent=kind==='isolated'?`Même cadrage, même position, même capteur de départ et même ouverture f/2,8. Mise au point à ${DepthLab.distance(a.focus)}. À gauche : focale physique doublée ; à droite : image du télé 16,891 mm recadrée ×2.`:`Même cadrage · même point à ${focusLabel} · même hauteur affichée. Le télé et le module principal ont des capteurs et ouvertures différents. Le détail ×4 permet d’observer le flou des façades.`;
+      for(const [prefix,p]of[['native',a],['main',b]]){
+        $(prefix+'-title').textContent=kind==='isolated'?(prefix==='native'?`Focale optique doublée — THÉORIQUE · ${DepthLab.fr(p.f,3)} mm · f/2,8`:`Recadrage numérique ×2 du télé · ${DepthLab.fr(p.f,3)} mm · f/2,8`):`${p.module.name} ${DepthLab.fr(p.f,3)} mm · f/${DepthLab.fr(p.N,2)} · recadrage ×${DepthLab.fr(p.crop,2)}`;
+        $(prefix+'-dof').textContent=`Zone ${DepthLab.distance(p.near)} → ${DepthLab.distance(p.far)} · H = ${DepthLab.distance(p.H)} · pupille ${DepthLab.fr(p.pupil,2)} mm`;
+        $('compare-'+prefix).setAttribute('aria-label',`${$(prefix+'-title').textContent}. ${$(prefix+'-dof').textContent}.`);
+      }
+      const ba=DepthLab.circle(a,25)/a.format.h,bb=DepthLab.circle(b,25)/b.format.h;
+      $('comparison-result').textContent=ba<1e-12&&bb<1e-12?'Les façades sont dans le plan exact de mise au point : les deux images les montrent nettes. Choisissez un autre plan pour comparer leur flou.':`Sur les façades à 25 m, le diamètre du flou est environ ${DepthLab.fr(ba/bb,2)} × plus grand à gauche qu’à droite. ${kind==='isolated'?'Une vraie focale doublée à même f/2,8 produit ici davantage de flou qu’un simple recadrage ×2.':'La comparaison porte sur les deux modules réels, avec leurs ouvertures natives.'}`;
+    }
+    for(const b of planeButtons){const p=DepthLab.PLANES.find(p=>p.id===b.dataset.plane);b.setAttribute('aria-pressed',String(p.d===m.focus||Math.abs(p.d-m.focus)<.005));}
+    const l=lesson(m);$('lesson-title').textContent=l[0];$('lesson-text').textContent=l[1];
+    $('scene').setAttribute('aria-label',`Vue de profil avec photographe à gauche. ${m.format.name}, ${DepthLab.fr(m.f,m.phone?3:1)} mm physiques, f/${DepthLab.fr(m.N,2)}.${m.phone?' Recadrage ×'+DepthLab.fr(m.crop,2)+'.':''} Mise au point : ${focusLabel}. Zone de netteté acceptable : ${DepthLab.distance(m.near)} à ${DepthLab.distance(m.far)}. Touchez un élément ou la barre de distances pour faire le point. Le flou est accentué pour la lecture du schéma.`);
+    $('ruler').setAttribute('aria-label',`Échelle non linéaire. Netteté acceptable de ${DepthLab.distance(m.near)} à ${DepthLab.distance(m.far)}. Mise au point à ${focusLabel}. Hyperfocale à ${DepthLab.distance(m.H)}.`);
+    if(!pending)pending=requestAnimationFrame(draw);
+  }
+  function draw(){pending=0;const m=current(),width=Math.round(Math.max(900,$('depth-track').getBoundingClientRect().width));renderer.render(m,{width,height,dpr:window.devicePixelRatio,guides});ruler.draw(m,width,window.devicePixelRatio);
+    if(m.phone&&m.phonePreset>=100&&$('zoom-comparison').open){const {a,b}=comparison();detail(compareNative.render(a,{height:330,guides:false}),$('compare-native-detail'));detail(compareMain.render(b,{height:330,guides:false}),$('compare-main-detail'));}
+  }
+  function detail(source,target){
+    const x=source.width*.02,y=source.height*.20,w=source.width/4,h=source.height/8;
+    target.width=source.width;target.height=Math.round(source.height/2);
+    const ctx=target.getContext('2d');ctx.clearRect(0,0,target.width,target.height);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(source,x,y,w,h,0,0,target.width,target.height);
+    const sourceCtx=source.getContext('2d');sourceCtx.save();sourceCtx.strokeStyle='#efd28a';sourceCtx.lineWidth=1.4;sourceCtx.strokeRect(x,y,w,h);sourceCtx.restore();
+  }
+  function resize(){
+    resizePending=0;height=Math.round(Math.max(260,Math.min(340,window.innerHeight*.4)));
+    $('scene-wrap').style.height=height+'px';update();
+  }
+  function change(key,value){
+    if(key==='phoneMethod'||key==='format'||key==='phonePreset'&&value!==200)comparisonKind='real';
+    if(key==='format'){
+      const previous=current(),target=DepthLab.FORMATS.find(f=>f.id===value);
+      if(!target)return;
+      if(value==='phone'){
+        // Le téléphone n'a que les modules et recadrages disponibles.
+        state.phonePreset=DepthLab.PHONE_PRESETS.reduce((best,preset)=>{
+          const score=p=>{const m=DepthLab.model({...state,format:'phone',phonePreset:p,phoneMethod:'native'});return Math.abs(Math.log(m.f/m.format.w/horizontalReference));};
+          return score(preset)<score(best)?preset:best;
+        });
+        state.phoneMethod='native';
+      }else{
+        state.eq=DepthLab.snapFocal(horizontalReference*target.w,target)*24/target.h;
+        if(previous.phone)state.aperture=DepthLab.APERTURES.reduce((best,n,i)=>Math.abs(n-previous.N)<Math.abs(DepthLab.APERTURES[best]-previous.N)?i:best,0);
+      }
+    }
+    state[key]=value;if(key==='phonePreset'&&value<100)state.phoneMethod='native';lastChange=key==='eq'?'framing':key;update();
+    if(['eq','phonePreset','phoneMethod'].includes(key)){const m=current();horizontalReference=m.f/m.format.w;}
+  }
+  $('format').addEventListener('change',e=>change('format',e.target.value));
+  $('framing').addEventListener('input',e=>{if(!current().phone)change('eq',+e.target.value*24/current().format.h);});
+  $('aperture').addEventListener('input',e=>{if(!current().phone)change('aperture',+e.target.value);});
+  $('phone-preset').addEventListener('change',e=>change('phonePreset',+e.target.value));
+  $('phone-native').addEventListener('click',()=>change('phoneMethod','native'));$('phone-main').addEventListener('click',()=>change('phoneMethod','main'));
+  $('compare-real').addEventListener('click',()=>{comparisonKind='real';update();});
+  $('compare-isolated').addEventListener('click',()=>{comparisonKind='isolated';state.phonePreset=200;state.phoneMethod='native';update();horizontalReference=current().f/current().format.w;});
+  $('zoom-demo').addEventListener('click',()=>{
+    Object.assign(state,{format:'phone',phonePreset:200,phoneMethod:'native',focus:2});comparisonKind='isolated';lastChange='phonePreset';$('zoom-comparison').open=true;update();horizontalReference=current().f/current().format.w;
+    requestAnimationFrame(()=>$('zoom-comparison').scrollIntoView?.({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches?'auto':'smooth',block:'start'}));
+  });
+  $('zoom-comparison').addEventListener('toggle',update);
+  $('focus').addEventListener('input',e=>change('focus',DepthLab.focusFromValue(1000-e.target.value,current())));
+  for(const b of planeButtons)b.addEventListener('click',()=>change('focus',DepthLab.PLANES.find(p=>p.id===b.dataset.plane).d));
+  $('hyperfocal').addEventListener('click',()=>change('focus',current().H));
+  $('guides').addEventListener('click',()=>{guides=!guides;$('guides').setAttribute('aria-pressed',String(guides));$('guides').textContent=guides?'Repères visibles':'Afficher les repères';update();});
+  $('scene').addEventListener('click',e=>{
+    const rect=$('scene').getBoundingClientRect();if(!rect.width||!rect.height)return;
+    const d=renderer.pick((e.clientX-rect.left)/rect.width*renderer.width,(e.clientY-rect.top)/rect.height*renderer.height);if(d!==null)change('focus',d);
+  });
+  $('ruler').addEventListener('click',e=>{
+    const rect=$('ruler').getBoundingClientRect();if(!rect.width)return;
+    const width=renderer.logicalWidth,axis=DepthLab.axisGeometry(width),x=(e.clientX-rect.left)/rect.width*width;
+    if(x<axis.left||x>axis.right)return;
+    change('focus',x>=axis.right-4?Infinity:axis.distance(x));
+  });
+  function focusKey(e){
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();
+    if(e.key==='Home'){change('focus',2);return;}if(e.key==='End'){change('focus',Infinity);return;}
+    const m=current(),v=DepthLab.clamp(DepthLab.focusValue(m)+(e.key==='ArrowRight'?-15:15),0,1000);change('focus',DepthLab.focusFromValue(v,m));
+  }
+  $('scene').addEventListener('keydown',focusKey);$('ruler').addEventListener('keydown',focusKey);
+  $('reset').addEventListener('click',()=>{Object.assign(state,DepthLab.DEFAULTS);lastChange='focus';comparisonKind='real';guides=true;$('guides').setAttribute('aria-pressed','true');$('guides').textContent='Repères visibles';update();horizontalReference=current().f/current().format.w;});
+  window.addEventListener('resize',()=>{if(!resizePending)resizePending=requestAnimationFrame(resize);});
+  resize();
+  return {getModel:current,getComparison:comparison,renderer,ruler,resize};
+})();
+</script>
+</body>
+</html>

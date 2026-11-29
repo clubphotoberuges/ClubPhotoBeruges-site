@@ -1,0 +1,7 @@
+CORRECTIF DU SCRIPT D’AJOUT DE THÈMES — V22
+
+Installation : décompresser cette archive dans le dossier du site local et remplacer les trois fichiers existants.
+
+Pour renouveler la saison : lancer ajouter-theme.bat, saisir 2 puis appuyer sur Entrée. Le script affiche ensuite une confirmation directement dans la console : saisir O puis Entrée pour continuer, ou N puis Entrée pour annuler.
+
+Les confirmations de restauration sont également affichées dans la console. Le lancement PowerShell est réglé en STA pour les boîtes de sélection Windows Forms utilisées lors de l’ajout d’un thème.

@@ -1,0 +1,9 @@
+Correctif pour prévisualiser le site depuis un téléphone
+
+1. Décompressez cette archive à la racine de votre dépôt local et remplacez serveur-local.ps1.
+2. Arrêtez le serveur en cours dans sa fenêtre PowerShell avec Ctrl+C.
+3. Relancez previsualiser-site.bat.
+4. Ouvrez sur le téléphone l’adresse affichée pour l’interface Wi-Fi du PC, en gardant le téléphone sur le même Wi-Fi.
+5. Si Windows demande l’autorisation du pare-feu, autorisez PowerShell sur les réseaux privés uniquement.
+
+Le serveur reste local au réseau. Fermez-le avec Ctrl+C lorsque vous avez terminé.

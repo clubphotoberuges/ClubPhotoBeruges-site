@@ -1,0 +1,7 @@
+MISE À JOUR V19 — ORDRE DES SIMULATEURS ET ANIMATION
+
+Décompresser l’archive à la racine du dépôt local et accepter le remplacement des fichiers.
+
+Le simulateur « Mise au point et hyperfocale » passe en troisième position. Le GIF conserve le portrait net avec un flou d’arrière-plan plus léger et une transition adoucie autour du sujet.
+
+Ouvrir index.html en local pour vérifier le résultat, puis effectuer vous-même le commit et le push avec GitHub Desktop.
