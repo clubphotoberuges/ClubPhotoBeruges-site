@@ -3,7 +3,10 @@
     "title": "Exposition & Filtres",
     "file": "apps/exposition-filtres/index.html",
     "version": "v91",
-    "download": "telechargements/archive-pwa-bureau-2026-11-26-v91.zip"
+    "download": "telechargements/application-bureau-exposition-filtres-v90.zip",
+    "desktopVersion": "v90",
+    "notice": "telechargements/guide-exposition-filtres-v2.pdf",
+    "mobileAccess": "QR code dans la documentation à télécharger"
   },
   {
     "title": "Logiciel de retouche du Club Photo de Béruges",
