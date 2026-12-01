@@ -1,0 +1,10 @@
+Mise à jour du site — logiciel de retouche v0.86
+
+Décompressez cette archive à la racine du site et remplacez les fichiers proposés.
+Le lien « Utiliser en ligne » est remplacé par le téléchargement de la notice PDF.
+Le ZIP du logiciel v0.86 contient lui aussi cette notice.
+
+Pour supprimer la page du logiciel utilisable en ligne, supprimez aussi le fichier :
+apps/retouche/retouche-v086.html
+
+La page smartphone « Exposition & Filtres » reste inchangée.
