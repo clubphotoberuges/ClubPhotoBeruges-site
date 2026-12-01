@@ -1,7 +1,10 @@
-MISE À JOUR — CARTES DES SIMULATEURS (V17)
+RESTAURATION DES ANIMATIONS — DIAPHRAGME ET PASM
 
-Décompressez l’archive à la racine du dépôt local et autorisez le remplacement des fichiers.
+Ce correctif contient les dernières animations retrouvées dans les mises à jour du 29 novembre 2026 :
+- diaphragme-iris.gif : animation d’ouverture jusqu’à f/2 ;
+- pasm-molette.gif : animation de la molette avec parcours aller-retour ;
+- diaphragme-iris.png : image fixe associée à l’animation du diaphragme.
 
-Les cartes de la section Comprendre présentent désormais le titre et le résumé au-dessus du visuel, puis le lien de lancement en dessous. La zone d’image est élargie. Les illustrations PASM, diaphragme et RVB restent animées avec une pause de deux secondes ; le RAW montre une photo générée qui se révèle sous sa mosaïque de photosites.
+Installation : décompresser cette archive à la racine du dépôt du site. Accepter le remplacement des fichiers portant le même nom. Les dossiers sont déjà organisés.
 
-Les PNG et la photo JPG servent d’images fixes aux visiteurs ayant activé la réduction des animations.
+Les deux GIF du site actuel correspondent aux fichiers antérieurs du paquet v16. Ce correctif restaure les versions les plus récentes. Il ne modifie aucune page HTML ni aucun autre simulateur.
