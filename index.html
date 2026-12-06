@@ -1,4 +1,19 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3f0e8"><meta name="description" content="Site du Club Photo de Béruges : rencontres, galeries, outils et applications pour pratiquer la photographie."><title>Club Photo de Béruges — Regarder, expérimenter, partager</title><link rel="icon" href="assets/images/logo-feps-photo.png"><link rel="stylesheet" href="assets/css/site.css"><script src="assets/js/site.js" defer></script></head><body>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3f0e8"><meta name="description" content="Site du Club Photo de Béruges : rencontres, galeries, outils et applications pour pratiquer la photographie."><title>Club Photo de Béruges — Regarder, expérimenter, partager</title><link rel="icon" href="assets/images/logo-feps-photo.png"><link rel="stylesheet" href="assets/css/site.css"><script src="assets/js/site.js" defer></script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="assets/icons/club-photo-180.png"><meta name="apple-mobile-web-app-title" content="Club Photo"><meta name="apple-mobile-web-app-capable" content="yes"><script>
+// Ne pas inscrire de nouveau Service Worker pour le site principal.
+// Inviter uniquement un ancien worker du site à récupérer sa version de retrait.
+if ('serviceWorker' in navigator) {
+  const siteScope = new URL('./', location.href).href;
+  const formerWorker = new URL('service-worker.js', siteScope).href;
+  navigator.serviceWorker.getRegistrations().then(registrations => {
+    for (const registration of registrations) {
+      if (registration.scope !== siteScope) continue;
+      if ([registration.active, registration.waiting, registration.installing].some(worker => worker && worker.scriptURL === formerWorker)) {
+        registration.update().catch(() => {});
+      }
+    }
+  }).catch(() => {});
+}
+</script></head><body>
 <a class="skip" href="#contenu">Aller au contenu</a><header class="header"><a class="brand" href="#accueil"><span class="brand-logo-wrap"><img class="brand-logo" src="assets/images/logo-feps-camera-transparent.png" alt=""></span><span><b>CLUB PHOTO</b><small>BÉRUGES · FEPS</small></span></a><nav id="nav"><a href="#club">Le club</a><a href="#agenda">Agenda</a><a href="#expositions">Expositions</a><a href="#galeries">Galeries</a><a href="#comprendre">Comprendre</a><a href="#applications">Applications</a></nav><div class="head"><button class="menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button></div></header>
 <main id="contenu">
 <section class="hero wrap" id="accueil"><div><p class="eyebrow"><i></i> FEPS · BÉRUGES · CLUB PHOTO</p><h1>Ma photo préférée ?<br>Celle que je prendrai demain.</h1><p class="hero-attribution">— Imogen Cunningham</p><p class="lead">Un lieu pour faire des images, apprendre ensemble et laisser chaque regard trouver sa place.</p><div class="actions"><a class="button dark" href="#club">Découvrir le club</a><a class="link" href="#comprendre">Explorer les outils photo <b>↘</b></a></div><p class="hero-note"><span>01</span> Partager notre passion de la photographie</p></div>

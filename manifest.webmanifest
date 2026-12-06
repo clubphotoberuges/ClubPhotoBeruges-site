@@ -1,25 +1,31 @@
 {
   "id": "./",
-  "name": "Club Photo de Béruges",
+  "name": "Club Photo",
   "short_name": "Club Photo",
   "description": "Le site du Club Photo de Béruges.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ff7a00",
+  "background_color": "#fefefe",
   "theme_color": "#f3f0e8",
   "icons": [
     {
       "src": "assets/icons/club-photo-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "assets/icons/club-photo-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/club-photo-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
