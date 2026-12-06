@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pose-filtres-shell-v92-native';
+const CACHE_NAME = 'pose-filtres-shell-v93-native';
 const OWNED_CACHES = ['pose-filtres-shell-'];
 const APP_SHELL = [
   './',
