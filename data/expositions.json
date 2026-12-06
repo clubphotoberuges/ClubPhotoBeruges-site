@@ -2,10 +2,14 @@
   {
     "year": 2027,
     "dates": "6–7 février 2027",
-    "title": null,
-    "venue": null,
-    "hours": null,
-    "guest": null,
-    "poster": null
+    "title": "Exposition annuelle",
+    "venue": "Salle des fêtes de Béruges, place de l’église",
+    "hours": "10 h – 12 h et 14 h – 18 h",
+    "guest": "Collectif Objectif Nat'",
+    "poster": null,
+    "guestUrl": "https://objectifnat.wixsite.com/objectif_nat/about",
+    "vernissage": "Samedi 6 février 2027 à 11 h 30",
+    "photo": "assets/images/exposition-2027/objectif-nat-heron.webp",
+    "guestLogo": "assets/images/exposition-2027/objectif-nat-logo.webp"
   }
 ]
