@@ -13,7 +13,19 @@ if ('serviceWorker' in navigator) {
     }
   }).catch(() => {});
 }
-</script><link rel="stylesheet" href="assets/css/exposition-2027.css"></head><body>
+</script><link rel="stylesheet" href="assets/css/exposition-2027.css"><style id="club-pull-refresh-style">
+/* Pull to refresh : uniquement au sommet de l’accueil sur écran tactile. */
+html.ptr-at-top { overscroll-behavior-y: none; }
+#club-pull-refresh { position:fixed; z-index:1000; left:50%; top:calc(env(safe-area-inset-top, 0px) + 82px); transform:translate(-50%,-12px); opacity:0; visibility:hidden; pointer-events:none; display:flex; align-items:center; gap:9px; max-width:calc(100vw - 28px); padding:9px 14px; background:#fffdf7; color:#29241e; border:1px solid rgba(32,32,30,.19); border-radius:28px; box-shadow:0 4px 16px #0002; font:600 13px/1.3 system-ui,sans-serif; text-align:center; transition:opacity .15s,transform .15s,visibility .15s; }
+#club-pull-refresh.visible { opacity:1; visibility:visible; transform:translate(-50%,0); }
+#club-pull-refresh .ptr-symbol { display:block; flex:none; width:17px; height:17px; border:2px solid #b94c1e; border-top-color:transparent; border-radius:50%; transform:rotate(var(--ptr-turn,0deg)); }
+#club-pull-refresh[data-mode="ready"] .ptr-symbol { border-top-color:#b94c1e; }
+#club-pull-refresh[data-mode="loading"] .ptr-symbol { animation:club-ptr-spin .7s linear infinite; }
+#club-pull-refresh[data-mode="error"] .ptr-symbol { display:none; }
+@keyframes club-ptr-spin { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce) { #club-pull-refresh { transition:none; } #club-pull-refresh[data-mode="loading"] .ptr-symbol { animation:none; } }
+</style>
+</head><body>
 <a class="skip" href="#contenu">Aller au contenu</a><header class="header"><a class="brand" href="#accueil"><span class="brand-logo-wrap"><img class="brand-logo" src="assets/images/logo-feps-camera-transparent.png" alt=""></span><span><b>CLUB PHOTO</b><small>BÉRUGES · FEPS</small></span></a><nav id="nav"><a href="#club">Le club</a><a href="#agenda">Agenda</a><a href="#expositions">Expositions</a><a href="#galeries">Galeries</a><a href="#comprendre">Comprendre</a><a href="#applications">Applications</a></nav><div class="head"><button class="menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button></div></header>
 <main id="contenu">
 <section class="hero wrap" id="accueil"><div><p class="eyebrow"><i></i> FEPS · BÉRUGES · CLUB PHOTO</p><h1>Ma photo préférée ?<br>Celle que je prendrai demain.</h1><p class="hero-attribution">— Imogen Cunningham</p><p class="lead">Un lieu pour faire des images, apprendre ensemble et laisser chaque regard trouver sa place.</p><div class="actions"><a class="button dark" href="#club">Découvrir le club</a><a class="link" href="#comprendre">Explorer les outils photo <b>↘</b></a></div><p class="hero-note"><span>01</span> Partager notre passion de la photographie</p></div>
@@ -311,4 +323,87 @@ if ('serviceWorker' in navigator) {
 <article class="app"><div class="app-visual orange-visual"><span class="lens"></span></div><div><small class="orange">SUR ORDINATEUR · v1.04</small><h3>Logiciel de retouche du Club Photo</h3><p class="muted">Un outil pédagogique volontairement simplifié pour apprendre les gestes essentiels de la retouche photo et comprendre leurs effets. Il ouvre et modifie des fichiers JPEG ou HEIF ; il ne développe pas les fichiers RAW.</p><div class="app-links"><a href="telechargements/notice-installation-retouche-v104.pdf" download>Télécharger la notice (PDF)</a><a href="telechargements/logiciel-retouche-beruges-v104.html" download="logiciel-retouche-beruges-v104.html">Télécharger le logiciel</a></div></div></article></div></section>
 
 <section class="wrap join"><div><p class="eyebrow"><i></i> NOUS REJOINDRE</p><h2>Votre regard<br><em>a sa place ici.</em></h2><p>Envie de découvrir le club ou de participer à une rencontre ? Écrivez-nous à <a href="mailto:clubphotoberuges@gmail.com">clubphotoberuges@gmail.com</a> pour connaître les modalités d’adhésion.</p><a class="button pale" href="#club">Voir la présentation du club</a><span class="join-mark">FEPS<br>PHOTO</span></div></section>
-</main><footer class="wrap footer"><div class="footer-brand"><img src="assets/images/logo-feps-photo-transparent.png" alt="FEPS de Béruges Photo"><span><b>CLUB PHOTO<br>DE BÉRUGES</b><small>Partager notre passion de la photographie</small></span></div><div class="footer-links"><a href="#club">Le club</a><a href="#expositions">Expositions</a><a href="#comprendre">Comprendre la photo</a><a href="#applications">Applications</a></div><div class="footer-foot"><span>© <span id="year"></span> Club Photo de Béruges</span></div></footer></body></html>
+</main><footer class="wrap footer"><div class="footer-brand"><img src="assets/images/logo-feps-photo-transparent.png" alt="FEPS de Béruges Photo"><span><b>CLUB PHOTO<br>DE BÉRUGES</b><small>Partager notre passion de la photographie</small></span></div><div class="footer-links"><a href="#club">Le club</a><a href="#expositions">Expositions</a><a href="#comprendre">Comprendre la photo</a><a href="#applications">Applications</a></div><div class="footer-foot"><span>© <span id="year"></span> Club Photo de Béruges</span></div></footer><script id="club-pull-refresh-script">
+(() => {
+  'use strict';
+  const home = document.getElementById('accueil');
+  if (!home || !('ontouchstart' in window || navigator.maxTouchPoints > 0)) return;
+  const notice = document.createElement('div');
+  notice.id = 'club-pull-refresh';
+  notice.setAttribute('role', 'status');
+  notice.setAttribute('aria-live', 'polite');
+  notice.innerHTML = '<span class="ptr-symbol" aria-hidden="true"></span><span class="ptr-message"></span>';
+  document.body.append(notice);
+  const symbol = notice.querySelector('.ptr-symbol'), message = notice.querySelector('.ptr-message');
+  const threshold = 80;
+  let gesture = null, busy = false, hideTimer;
+  const atTop = () => window.scrollY <= 2 && !document.querySelector('dialog[open], #nav.open');
+  function syncTop() { document.documentElement.classList.toggle('ptr-at-top', atTop()); }
+  function show(text, mode) {
+    clearTimeout(hideTimer);
+    notice.dataset.mode = mode;
+    message.textContent = text;
+    notice.classList.add('visible');
+  }
+  function hide() { clearTimeout(hideTimer); notice.classList.remove('visible'); }
+  function cancel() { gesture = null; if (!busy) hide(); }
+  syncTop();
+  window.addEventListener('scroll', syncTop, {passive:true});
+  window.addEventListener('pageshow', () => { busy = false; cancel(); syncTop(); });
+  document.addEventListener('touchstart', event => {
+    if (busy) return;
+    cancel();
+    if (event.touches.length !== 1 || !atTop() || event.target.closest('a,button,input,textarea,select,iframe,dialog,[contenteditable]')) return;
+    if (!home.contains(event.target) && !event.target.closest('.header')) return;
+    const t = event.touches[0];
+    gesture = {x:t.clientX, y:t.clientY, dy:0, pulling:false};
+  }, {passive:true});
+  document.addEventListener('touchmove', event => {
+    if (!gesture || busy) return;
+    if (event.touches.length !== 1 || !atTop()) { cancel(); return; }
+    const t = event.touches[0], dx = t.clientX - gesture.x, dy = t.clientY - gesture.y;
+    if (!gesture.pulling) {
+      if (dy < -8 || (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy))) { cancel(); return; }
+      if (dy < 10 || dy < Math.abs(dx)*1.25) return;
+      gesture.pulling = true;
+    }
+    if (!event.cancelable) { cancel(); return; }
+    event.preventDefault();
+    gesture.dy = Math.max(0, dy);
+    if (gesture.dy < 8) { hide(); return; }
+    symbol.style.setProperty('--ptr-turn', Math.min(1,gesture.dy/threshold)*180+'deg');
+    show(gesture.dy >= threshold ? 'Relâchez pour actualiser' : 'Tirez pour actualiser', gesture.dy >= threshold ? 'ready' : 'pull');
+  }, {passive:false});
+  document.addEventListener('touchend', event => {
+    if (!gesture || busy || event.touches.length) return;
+    const activate = gesture.pulling && gesture.dy >= threshold && atTop();
+    gesture = null;
+    if (activate) refresh(); else hide();
+  }, {passive:true});
+  document.addEventListener('touchcancel', cancel, {passive:true});
+  async function refresh() {
+    busy = true;
+    show('Actualisation…', 'loading');
+    const url = new URL(location.href);
+    url.hash = '';
+    url.searchParams.set('_club_refresh', String(Date.now()));
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      if (!navigator.onLine) throw new Error('offline');
+      // URL unique + requête réseau : ne pas réutiliser une ancienne page HTML.
+      // Les autres ressources conservent leur cache HTTP habituel.
+      const response = await fetch(url.href, {cache:'no-store', credentials:'same-origin', signal:controller.signal});
+      if (!response.ok || !(response.headers.get('content-type') || '').includes('text/html')) throw new Error('network');
+      clearTimeout(timer);
+      location.replace(url.href);
+    } catch (error) {
+      clearTimeout(timer);
+      busy = false;
+      show(!navigator.onLine ? 'Pas de connexion Internet' : 'Actualisation impossible. Réessayez.', 'error');
+      hideTimer = setTimeout(hide, 2300);
+    }
+  }
+})();
+</script>
+</body></html>
